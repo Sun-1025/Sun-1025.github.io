@@ -1697,5 +1697,135 @@
     "classicLabel": "经典版",
     "showClassic": true,
     "updatedAt": "2026-11-24T13:56:57.235Z"
-  }
+  },
+  "finance": {
+    "title": "理财",
+    "intro": "每天看一眼市场，也记录自己的持仓与盈亏。",
+    "market": {
+      "source": "东方财富",
+      "updatedAt": "2026-11-30T00:24:25.314Z",
+      "indices": [
+        {
+          "id": "sse",
+          "name": "上证指数",
+          "symbol": "000001",
+          "secid": "1.000001",
+          "close": 3606.49,
+          "change": 129.61,
+          "changePct": 3.73,
+          "order": 0
+        },
+        {
+          "id": "csi300",
+          "name": "沪深300",
+          "symbol": "000300",
+          "secid": "1.000300",
+          "close": 4063.06,
+          "change": 162.51,
+          "changePct": 4.17,
+          "order": 1
+        },
+        {
+          "id": "star50",
+          "name": "科创50",
+          "symbol": "000688",
+          "secid": "1.000688",
+          "close": 1346.25,
+          "change": 176.26,
+          "changePct": 15.07,
+          "order": 2
+        },
+        {
+          "id": "nasdaq",
+          "name": "纳斯达克",
+          "symbol": "NDX",
+          "secid": "100.NDX",
+          "close": 24129.5,
+          "change": 543.7,
+          "changePct": 2.31,
+          "order": 3
+        },
+        {
+          "id": "sp500",
+          "name": "标普500",
+          "symbol": "SPX",
+          "secid": "100.SPX",
+          "close": 7297.49,
+          "change": 114.71,
+          "changePct": 1.6,
+          "order": 4
+        },
+        {
+          "id": "dow",
+          "name": "道琼斯",
+          "symbol": "DJIA",
+          "secid": "100.DJIA",
+          "close": 50774.94,
+          "change": 591.99,
+          "changePct": 1.18,
+          "order": 5
+        }
+      ]
+    },
+    "products": [
+      {
+        "id": "finance-fund-core",
+        "name": "基金账户",
+        "kind": "fund",
+        "code": "",
+        "market": "公募基金",
+        "currency": "CNY",
+        "cost": 0,
+        "shares": 0,
+        "price": 0,
+        "value": 0,
+        "chartImage": "",
+        "chartCaption": "收益曲线待上传",
+        "note": "后续上传收益截图后，这里会显示完整收益曲线与阶段性盈亏。",
+        "status": "published",
+        "visible": true,
+        "order": 0,
+        "updatedAt": "2026-11-30T00:24:25.314Z"
+      }
+    ],
+    "news": [
+      {
+        "id": "finance-news-20261130-01",
+        "title": "国常会定调资本市场 罕见多个“破例” 券商最新解读",
+        "source": "财联社",
+        "time": "2026-11-30 07:56",
+        "summary": "国常会专题研究资本市场投融资综合改革，围绕稳市机制、分红回购、中长期资金入市等作出系统部署。",
+        "url": "http://finance.eastmoney.com/a/202611303942582228.html",
+        "status": "published",
+        "visible": true,
+        "order": 0,
+        "updatedAt": "2026-11-30T00:24:25.314Z"
+      },
+      {
+        "id": "finance-news-20261130-02",
+        "title": "融资保证金比例降至80%今起施行 新老合约同步适用",
+        "source": "上海证券报",
+        "time": "2026-11-30 06:18",
+        "summary": "沪深北交易所将融资保证金比例下限从100%降低至80%，11月30日起实施，新开仓与存量未了结合约同步适用。",
+        "url": "http://finance.eastmoney.com/a/202611303942548878.html",
+        "status": "published",
+        "visible": true,
+        "order": 1,
+        "updatedAt": "2026-11-30T00:24:25.314Z"
+      },
+      {
+        "id": "finance-news-20261130-03",
+        "title": "十大券商策略：去杠杆接近尾声！中期底部确立 迎接跨年行情",
+        "source": "券商中国",
+        "time": "2026-11-30 02:50",
+        "summary": "中信证券认为本轮是历史级急调、去杠杆接近尾声；国泰海通认为单边无序下跌结束，跨年行情值得关注。",
+        "url": "http://finance.eastmoney.com/a/202611293942536882.html",
+        "status": "published",
+        "visible": true,
+        "order": 2,
+        "updatedAt": "2026-11-30T00:24:25.314Z"
+      }
+    ]
+  },
+  "honors": []
 }
