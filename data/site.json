@@ -45,6 +45,16 @@
       "order": 3,
       "status": "published",
       "updatedAt": "2026-11-27T15:33:14.892Z"
+    },
+    {
+      "id": "business",
+      "label": "商务合作",
+      "type": "route",
+      "target": "business",
+      "visible": true,
+      "order": 4,
+      "status": "published",
+      "updatedAt": "2026-11-30T03:50:00.000Z"
     }
   ],
   "branches": [
