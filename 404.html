@@ -22,12 +22,8 @@
 <meta name="twitter:title" content="孙志昊 · 物联网工程 / 嵌入式">
 <meta name="twitter:description" content="做嵌入式与物联网。项目、实践、兴趣，还有几个自己写的小工具。">
 <meta name="twitter:image" content="https://sunzhihaoai.top/assets/photos/campus/qingxie.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/finance/portfolio-curve-2.png" as="image" type="image/png" fetchpriority="high">
+
 <script>
   try {
     var t = localStorage.getItem('pf-theme');
@@ -43,16 +39,8 @@
     });
   }
 </script>
-<link rel="stylesheet" href="/assets/css/tailwind.css?v=20261128-5">
-<link rel="stylesheet" href="/assets/css/app.css?v=20261128-6">
-<link rel="stylesheet" href="/assets/css/app-v4.css?v=20261128-5">
-<link rel="stylesheet" href="/assets/css/app-v5.css?v=20261128-5">
-<link rel="stylesheet" href="/assets/css/app-v6.css?v=20261130-20">
-<link rel="stylesheet" href="/assets/css/app-v7.css?v=20261128-14">
-<link rel="stylesheet" href="/assets/css/finance-honors.css?v=20261130-17">
-<link rel="modulepreload" href="/assets/js/app-20261130-20.js" fetchpriority="high">
-<link rel="modulepreload" href="/assets/js/site-text.js?v=20261130-9">
-<link rel="modulepreload" href="/assets/js/ai-dock.js">
+<link rel="stylesheet" href="/assets/css/site.min.css?v=20261201-1">
+<link rel="modulepreload" href="/assets/js/app.min.js?v=20261201-1">
 </head>
 <body>
 <a class="skip-link" href="#view">跳到主要内容</a>
@@ -99,12 +87,8 @@
   window.SZH_AI_ENDPOINT = '';
   window.SZH_GUESTBOOK_ENDPOINT = '';
 </script>
-<script type="module" src="/assets/js/pointer-bus.js"></script>
-<script type="module" src="/assets/js/app-20261130-20.js"></script>
-<script type="module" src="/assets/js/pointer.js"></script>
-<script type="module" src="/assets/js/threads.js"></script>
-<script type="module" src="/assets/js/backtop.js"></script>
-<script type="module" src="/assets/js/ui-fx.js"></script>
+<script type="module" src="/assets/js/app.min.js?v=20261201-1"></script>
+<script type="module" src="/assets/js/fx.min.js?v=20261201-1"></script>
 <script>
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     let swRefreshing = false;
@@ -113,9 +97,7 @@
       swRefreshing = true;
       location.reload();
     });
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function () {});
-    });
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function () {});
   }
 </script>
 </body>
