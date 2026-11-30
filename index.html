@@ -40,6 +40,14 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/css/site.min.css?v=20261201-2">
+<style>
+/* 回到顶部：白底胶囊；悬停展开 Back to top；箭头淡出，去掉残留小点 */
+.pf-top{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.32)}
+.pf-top__icon{width:13px;height:13px;fill:#111;transition:transform .3s,opacity .2s}
+.pf-top::before{content:"Back to top";color:#111;font-weight:500;letter-spacing:.01em}
+@media (hover:hover) and (pointer:fine){.pf-top:hover{width:150px;background:#fff}.pf-top:hover .pf-top__icon{transform:translateY(-10px);opacity:0}}
+html[data-theme=light] .pf-top{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+</style>
 <link rel="modulepreload" href="/assets/js/app.min.js?v=20261201-2">
 </head>
 <body>
@@ -104,13 +112,3 @@
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
