@@ -92,8 +92,10 @@
 <script>
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     let swRefreshing = false;
+    var swHadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (swRefreshing) return;
+      /* 首次安装接管时不要刷新页面；只有旧版本被替换才刷新一次。 */
+      if (!swHadController || swRefreshing) return;
       swRefreshing = true;
       location.reload();
     });
