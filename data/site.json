@@ -1951,5 +1951,155 @@
       }
     ]
   },
-  "honors": []
+  "honors": [],
+  "business": {
+    "kicker": "06 / BUSINESS",
+    "title": "网站定制开发",
+    "tagline": "用技术，创造更大的可能",
+    "en": "TECHNOLOGY CREATES A BETTER FUTURE",
+    "subEn": "IDEAS TO ONLINE",
+    "lead": "前端 · 后端 · 部署，一站式全栈交付。",
+    "leadExtra": "从一张设计稿到一个能长期运行的系统，按你的目标定制。",
+    "servicesKicker": "SERVICES / 服务",
+    "servicesTitle": "三种合作方式",
+    "servicesLead": "从静态展示到复杂业务系统，按需求选择，也可以从零一起梳理。",
+    "capabilitiesKicker": "WHAT YOU GET / 交付",
+    "capabilitiesTitle": "每一单都包含",
+    "capabilitiesLead": "不只是把页面做出来，也把后续维护和交付做完整。",
+    "contactKicker": "CONTACT / 商务对接",
+    "contactTitle": "有明确需求，直接聊。",
+    "contactLead": "说明合作背景、目标与时间安排，我会尽快回复。",
+    "contactNote": "非诚勿扰",
+    "contactName": "孙先生",
+    "contactRole": "商务对接",
+    "phone": "13173363730",
+    "email": "1322816531@qq.com",
+    "motto": "用心服务每一位客户",
+    "values": [
+      "专业",
+      "用心",
+      "高效",
+      "共赢"
+    ],
+    "highlights": [
+      {
+        "title": "定制设计",
+        "desc": "按品牌与场景定制"
+      },
+      {
+        "title": "技术领先",
+        "desc": "现代前端与全栈技术"
+      },
+      {
+        "title": "高效交付",
+        "desc": "节点清晰，按时上线"
+      },
+      {
+        "title": "长期支持",
+        "desc": "上线后持续维护"
+      }
+    ],
+    "capabilities": [
+      {
+        "icon": "responsive",
+        "title": "响应式适配",
+        "desc": "完美适配各种设备"
+      },
+      {
+        "icon": "admin",
+        "title": "后台管理",
+        "desc": "高效管理数据"
+      },
+      {
+        "icon": "image",
+        "title": "图片优化",
+        "desc": "提升加载速度"
+      },
+      {
+        "icon": "code",
+        "title": "源码交付",
+        "desc": "完整源代码交付"
+      }
+    ],
+    "plans": [
+      {
+        "id": "static",
+        "no": "01",
+        "code": "STATIC",
+        "icon": "browser",
+        "name": "静态展示站",
+        "price": 800,
+        "priceNote": "元起",
+        "summary": "精美呈现 · 快速上线",
+        "intro": "适合个人主页、品牌展示、活动页与产品落地页。把内容和视觉做好，让页面快速上线。",
+        "features": [
+          "响应式设计",
+          "炫酷动效",
+          "SEO 友好",
+          "快速交付"
+        ],
+        "deliverables": [
+          "页面结构梳理",
+          "视觉与前端开发",
+          "手机 / 平板 / 桌面适配",
+          "基础 SEO 与上线部署"
+        ],
+        "timeline": "沟通后确认",
+        "bestFor": "个人站 · 品牌官网 · 活动页",
+        "note": "按页面数量与设计复杂度评估，最终报价以确认范围为准。"
+      },
+      {
+        "id": "fullstack",
+        "no": "02",
+        "code": "FULLSTACK",
+        "icon": "stack",
+        "name": "全栈开发站",
+        "price": 2500,
+        "priceNote": "元起",
+        "summary": "功能完善 · 高效稳定",
+        "intro": "适合需要后台管理、内容维护与数据展示的企业官网和业务站。前端、后端、数据库和部署一起交付。",
+        "features": [
+          "前后端开发",
+          "后台管理",
+          "数据可视化",
+          "部署上线"
+        ],
+        "deliverables": [
+          "前端页面与交互",
+          "后端接口和管理后台",
+          "数据看板与可视化",
+          "服务器部署上线"
+        ],
+        "timeline": "沟通后确认",
+        "bestFor": "企业官网 · 内容平台 · 数据看板",
+        "note": "按功能模块、页面数量和后台复杂度评估，最终报价以确认范围为准。"
+      },
+      {
+        "id": "complex",
+        "no": "03",
+        "code": "COMPLEX",
+        "icon": "cube",
+        "name": "复杂系统",
+        "price": 5000,
+        "priceNote": "元起",
+        "summary": "定制化方案 · 高并发支持",
+        "intro": "适合多角色、复杂业务逻辑和高并发访问的系统项目。先梳理架构，再分阶段交付，保证系统能持续运行和扩展。",
+        "features": [
+          "系统架构设计",
+          "业务逻辑开发",
+          "性能优化",
+          "长期维护"
+        ],
+        "deliverables": [
+          "需求与架构方案",
+          "核心业务模块",
+          "权限、数据与接口设计",
+          "性能调优与长期维护"
+        ],
+        "timeline": "沟通后确认",
+        "bestFor": "业务系统 · 管理平台 · 高并发服务",
+        "note": "按项目范围、并发量和维护周期评估，最终报价以确认范围为准。"
+      }
+    ]
+  }
 }
