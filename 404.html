@@ -39,8 +39,8 @@
     });
   }
 </script>
-<link rel="stylesheet" href="/assets/css/site.min.css?v=20261202-15">
-<link rel="modulepreload" href="/assets/js/app.min.js?v=20261202-15">
+<link rel="stylesheet" href="/assets/css/site.min.css?v=20261202-16">
+<link rel="modulepreload" href="/assets/js/app.min.js?v=20261202-16">
 </head>
 <body>
 <a class="skip-link" href="#view">跳到主要内容</a>
@@ -87,18 +87,11 @@
   window.SZH_AI_ENDPOINT = '';
   window.SZH_GUESTBOOK_ENDPOINT = '';
 </script>
-<script type="module" src="/assets/js/app.min.js?v=20261202-15"></script>
-<script type="module" src="/assets/js/fx.min.js?v=20261202-15"></script>
+<script type="module" src="/assets/js/app.min.js?v=20261202-16"></script>
+<script type="module" src="/assets/js/fx.min.js?v=20261202-16"></script>
 <script>
   if (!/[?&]print=1(?:&|$)/.test(location.search) && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    let swRefreshing = false;
-    var swHadController = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener('controllerchange', function () {
-      /* 首次安装接管时不要刷新页面；只有旧版本被替换才刷新一次。 */
-      if (!swHadController || swRefreshing) return;
-      swRefreshing = true;
-      location.reload();
-    });
+    /* 只注册更新，不强制刷新页面：新版本在下次自然进入时生效，避免访问瞬间闪一下。 */
     navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function () {});
   }
 </script>
