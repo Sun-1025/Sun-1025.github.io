@@ -17,6 +17,16 @@
   },
   "nav": [
     {
+      "id": "resume",
+      "label": "简历",
+      "type": "route",
+      "target": "resume",
+      "visible": true,
+      "order": 0,
+      "status": "published",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
       "id": "internship",
       "label": "实习",
       "type": "route",
@@ -2842,6 +2852,150 @@
         "timeline": "沟通后确认",
         "bestFor": "业务系统 · 管理平台 · 高并发服务",
         "note": "按项目范围、并发量和维护周期评估，最终报价以确认范围为准。"
+      }
+    ]
+  },
+  "resume": {
+    "name": "孙志昊",
+    "role": "AI 应用开发实习生",
+    "tagline": "Agent 落地实习生",
+    "location": "山东东营 ｜ 河北承德",
+    "status": "汉族 · 共青团员 · 在读学生",
+    "phone": "18600632080",
+    "email": "1322816531@qq.com",
+    "wechat": "chgh740905",
+    "github": "https://github.com/Sun-1025",
+    "site": "https://sunzhihaoai.top",
+    "avatar": "/assets/avatars/avatar.jpg",
+    "summary": "2025 级物联网工程在读，面向 AI 应用开发 / Agent 落地实习；有 C 语言系统开发、校园赛事组织与少儿编程授课经验。",
+    "sectionOrder": "教育背景,专业技能,项目经历,实践经历,校园经历,个人特质",
+    "downloadLabel": "下载简历 PDF",
+    "downloadNote": "A4 · 一页 · 更新于",
+    "downloadFile": "/assets/files/resume.pdf",
+    "updatedAt": "2026-12-02",
+    "visible": true,
+    "items": [
+      {
+        "id": "resume-edu-1",
+        "section": "教育背景",
+        "title": "山东石油化工学院",
+        "role": "物联网工程（本科）",
+        "period": "2025.09 — 2029.06（预计）",
+        "points": [
+          "主修课程：C 语言程序设计、C++ 程序设计、数据库原理、数据结构、物联网导论、计算机组成原理",
+          "在校身份：校大学生科学技术协会项目管理部部长、校青年志愿者协会组宣部部长"
+        ],
+        "visible": true,
+        "order": 1,
+        "updatedAt": "2026-12-02T00:00:00.000Z",
+        "place": "山东东营"
+      },
+      {
+        "id": "resume-skill-1",
+        "section": "专业技能",
+        "title": "",
+        "role": "",
+        "period": "",
+        "points": [
+          "编程基础：C 语言基础编程与简单调试，了解 Python、数据结构与算法",
+          "技术工具：熟练使用 DeepSeek Harness、Codex，了解 Claude Code 等主流 Agent 工具；掌握 SQL Server、Excel、Visual Studio Code 等技术软件",
+          "表达与教学：具备演讲与授课经验，表达从容，能独立完成课程设计、现场讲授与学生互动"
+        ],
+        "visible": true,
+        "order": 2,
+        "updatedAt": "2026-12-02T00:00:00.000Z"
+      },
+      {
+        "id": "resume-project-1",
+        "section": "项目经历",
+        "title": "图书管理系统开发实习",
+        "role": "C 语言系统开发",
+        "period": "2026.07 — 2026.08",
+        "points": [
+          "面向物联网专业的图书管理系统开发实习，以 C 语言为基础参与系统模块设计与编码"
+        ],
+        "visible": true,
+        "order": 3,
+        "updatedAt": "2026-12-02T00:00:00.000Z"
+      },
+      {
+        "id": "resume-practice-1",
+        "section": "实践经历",
+        "title": "东营区图书馆 × 信息科学与工程学院 × 小小物理学家探险队",
+        "role": "主要负责人 / 课程设计 / 主讲",
+        "period": "2026.10 — 至今",
+        "points": [
+          "牵头联合信息科学与工程学院与东营区图书馆共同打造少儿物理启蒙公益课，负责课程脚本设计、现场主讲带教与项目整体流程把控"
+        ],
+        "visible": true,
+        "order": 4,
+        "updatedAt": "2026-12-02T00:00:00.000Z"
+      },
+      {
+        "id": "resume-practice-2",
+        "section": "实践经历",
+        "title": "返家乡社会实践（桑梓计划）",
+        "role": "基层调研 / 档案数字化",
+        "period": "2026.08 — 2026.09",
+        "points": [
+          "调研乡镇政务系统使用现状，协助电子档案数字化归档，提升资料检索效率"
+        ],
+        "visible": true,
+        "order": 5,
+        "updatedAt": "2026-12-02T00:00:00.000Z"
+      },
+      {
+        "id": "resume-practice-3",
+        "section": "实践经历",
+        "title": "线上支教",
+        "role": "主讲教师",
+        "period": "2025.12 — 2026.02",
+        "points": [
+          "面向留守儿童开展线上课程讲授，累计授课数十课时，具备完整备课—授课—反馈经验"
+        ],
+        "visible": true,
+        "order": 6,
+        "updatedAt": "2026-12-02T00:00:00.000Z"
+      },
+      {
+        "id": "resume-campus-1",
+        "section": "校园经历",
+        "title": "校大学生科学技术协会",
+        "role": "项目管理部 部长",
+        "period": "2026.09 — 至今",
+        "points": [
+          "统筹“挑战杯”、中国国际大学生创新大赛等赛事的立项、结项与校赛举办全流程",
+          "主要负责选手信息统计，以及比赛立项与决赛阶段的组织协调工作"
+        ],
+        "visible": true,
+        "order": 7,
+        "updatedAt": "2026-12-02T00:00:00.000Z"
+      },
+      {
+        "id": "resume-campus-2",
+        "section": "校园经历",
+        "title": "校青年志愿者协会",
+        "role": "组宣部 部长",
+        "period": "2026.09 — 至今",
+        "points": [
+          "负责活动拍摄、视频剪辑与公众号推文撰写，累计参与志愿活动 50+ 次，服务时长 100+ 小时",
+          "带队组织见面大会等校青协内部团建活动，负责对外宣传与志愿者沟通协调"
+        ],
+        "visible": true,
+        "order": 8,
+        "updatedAt": "2026-12-02T00:00:00.000Z"
+      },
+      {
+        "id": "resume-trait-1",
+        "section": "个人特质",
+        "title": "",
+        "role": "",
+        "period": "",
+        "points": [],
+        "visible": true,
+        "order": 9,
+        "updatedAt": "2026-12-02T00:00:00.000Z",
+        "summary": "性格开朗、大方、外向，有亲和力、有爱心、责任心强，为人诚信，执行力强；兼具物联网技术基础与教育行业一线授课经验，能快速适应团队与新项目。"
       }
     ]
   }
