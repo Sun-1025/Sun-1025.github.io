@@ -973,7 +973,7 @@
         "links": [
           {
             "text": "查看源码（Gitee）",
-            "url": "https://gitee.com/SunZHAO1025"
+            "url": "https://gitee.com/SunZHAO1025/library-management-system-cpp"
           }
         ],
         "sections": [
@@ -2866,13 +2866,13 @@
     "wechat": "chgh740905",
     "github": "https://github.com/Sun-1025",
     "site": "https://sunzhihaoai.top",
-    "avatar": "/assets/avatars/avatar.jpg",
-    "summary": "2025 级物联网工程在读，面向 AI 应用开发 / Agent 落地实习；有 C 语言系统开发、校园赛事组织与少儿编程授课经验。",
+    "avatar": "/assets/avatars/avatar.jpg?v=20261202-6",
+    "summary": "",
     "sectionOrder": "教育背景,专业技能,项目经历,实践经历,校园经历,个人特质",
     "downloadLabel": "下载简历 PDF",
     "downloadNote": "A4 · 一页 · 更新于",
     "downloadFile": "/assets/files/resume.pdf",
-    "updatedAt": "2026-12-02",
+    "updatedAt": "2026-12-02 13:45",
     "visible": true,
     "items": [
       {
@@ -2888,7 +2888,13 @@
         "visible": true,
         "order": 1,
         "updatedAt": "2026-12-02T00:00:00.000Z",
-        "place": "山东东营"
+        "place": "山东东营",
+        "links": [
+          {
+            "label": "学校官网",
+            "url": "https://www.sdipct.edu.cn/"
+          }
+        ]
       },
       {
         "id": "resume-skill-1",
@@ -2916,7 +2922,13 @@
         ],
         "visible": true,
         "order": 3,
-        "updatedAt": "2026-12-02T00:00:00.000Z"
+        "updatedAt": "2026-12-02T00:00:00.000Z",
+        "links": [
+          {
+            "label": "源码（Gitee）",
+            "url": "https://gitee.com/SunZHAO1025/library-management-system-cpp"
+          }
+        ]
       },
       {
         "id": "resume-practice-1",
@@ -2929,7 +2941,13 @@
         ],
         "visible": true,
         "order": 4,
-        "updatedAt": "2026-12-02T00:00:00.000Z"
+        "updatedAt": "2026-12-02T00:00:00.000Z",
+        "links": [
+          {
+            "label": "图书馆推文",
+            "url": "https://mp.weixin.qq.com/s/j9UAwF2zcOXR6Kd-za4XYQ"
+          }
+        ]
       },
       {
         "id": "resume-practice-2",
