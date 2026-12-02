@@ -58,13 +58,13 @@
     },
     {
       "id": "business",
-      "label": "商务合作",
+      "label": "合作",
       "type": "route",
       "target": "business",
       "visible": true,
       "order": 4,
       "status": "published",
-      "updatedAt": "2026-11-30T03:50:00.000Z"
+      "updatedAt": "2026-12-02T08:46:23.443Z"
     }
   ],
   "branches": [
@@ -2984,19 +2984,6 @@
         ],
         "visible": true,
         "order": 6,
-        "updatedAt": "2026-12-02T00:00:00.000Z"
-      },
-      {
-        "id": "resume-practice-3",
-        "section": "实践经历",
-        "title": "线上支教",
-        "role": "主讲教师",
-        "period": "2025.12 — 2026.02",
-        "points": [
-          "面向留守儿童开展线上课程讲授，累计授课数十课时，具备完整备课—授课—反馈经验"
-        ],
-        "visible": true,
-        "order": 7,
         "updatedAt": "2026-12-02T00:00:00.000Z"
       },
       {
