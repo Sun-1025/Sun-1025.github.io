@@ -2872,7 +2872,7 @@
     "downloadLabel": "下载简历 PDF",
     "downloadNote": "A4 · 一页 · 更新于",
     "downloadFile": "/assets/files/resume.pdf",
-    "updatedAt": "2026-12-02 13:45",
+    "updatedAt": "2026-12-02 16:15",
     "visible": true,
     "items": [
       {
@@ -2931,6 +2931,30 @@
         ]
       },
       {
+        "id": "resume-project-2",
+        "section": "项目经历",
+        "title": "个人作品集网站开发",
+        "role": "独立开发 / 前端与内容后台",
+        "period": "2026.11 — 至今",
+        "points": [
+          "独立完成产品策划、视觉设计与前端开发，覆盖简历、项目、经历、工具箱、理财和商务合作栏目，适配桌面与移动端。",
+          "使用 HTML/CSS/JavaScript 与 JSON 数据驱动，接入内容管理后台维护简历、项目与图片；部署于 GitHub Pages，绑定 sunzhihaoai.top，持续迭代至第 6 版。"
+        ],
+        "links": [
+          {
+            "label": "源码（GitHub）",
+            "url": "https://github.com/Sun-1025/portfolio"
+          },
+          {
+            "label": "线上访问",
+            "url": "https://sunzhihaoai.top/"
+          }
+        ],
+        "visible": true,
+        "updatedAt": "2026-12-02T08:16:33.267Z",
+        "order": 4
+      },
+      {
         "id": "resume-practice-1",
         "section": "实践经历",
         "title": "东营区图书馆 × 信息科学与工程学院 × 小小物理学家探险队",
@@ -2940,7 +2964,7 @@
           "牵头联合信息科学与工程学院与东营区图书馆共同打造少儿物理启蒙公益课，负责课程脚本设计、现场主讲带教与项目整体流程把控"
         ],
         "visible": true,
-        "order": 4,
+        "order": 5,
         "updatedAt": "2026-12-02T00:00:00.000Z",
         "links": [
           {
@@ -2959,7 +2983,7 @@
           "调研乡镇政务系统使用现状，协助电子档案数字化归档，提升资料检索效率"
         ],
         "visible": true,
-        "order": 5,
+        "order": 6,
         "updatedAt": "2026-12-02T00:00:00.000Z"
       },
       {
@@ -2972,7 +2996,7 @@
           "面向留守儿童开展线上课程讲授，累计授课数十课时，具备完整备课—授课—反馈经验"
         ],
         "visible": true,
-        "order": 6,
+        "order": 7,
         "updatedAt": "2026-12-02T00:00:00.000Z"
       },
       {
@@ -2986,7 +3010,7 @@
           "主要负责选手信息统计，以及比赛立项与决赛阶段的组织协调工作"
         ],
         "visible": true,
-        "order": 7,
+        "order": 8,
         "updatedAt": "2026-12-02T00:00:00.000Z"
       },
       {
@@ -3000,7 +3024,7 @@
           "带队组织见面大会等校青协内部团建活动，负责对外宣传与志愿者沟通协调"
         ],
         "visible": true,
-        "order": 8,
+        "order": 9,
         "updatedAt": "2026-12-02T00:00:00.000Z"
       },
       {
@@ -3011,7 +3035,7 @@
         "period": "",
         "points": [],
         "visible": true,
-        "order": 9,
+        "order": 10,
         "updatedAt": "2026-12-02T00:00:00.000Z",
         "summary": "性格开朗、大方、外向，有亲和力、有爱心、责任心强，为人诚信，执行力强；兼具物联网技术基础与教育行业一线授课经验，能快速适应团队与新项目。"
       }
