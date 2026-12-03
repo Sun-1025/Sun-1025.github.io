@@ -39,8 +39,21 @@
     });
   }
 </script>
-<link rel="stylesheet" href="/assets/css/site.min.css?v=20261202-16">
-<link rel="modulepreload" href="/assets/js/app.min.js?v=20261202-16">
+<link rel="stylesheet" href="/assets/css/site.min.css?v=20261202-17">
+<link rel="modulepreload" href="/assets/js/app.min.js?v=20261202-17">
+<style>
+  /* 公告正文下方的一行说明 */
+  .v5-announcement-body::after {
+    content: "（十二月三日发布的原因是今天是我的生日）";
+    display: block;
+    margin-top: 12px;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: 0;
+    text-align: left;
+  }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#view">跳到主要内容</a>
@@ -87,8 +100,8 @@
   window.SZH_AI_ENDPOINT = '';
   window.SZH_GUESTBOOK_ENDPOINT = '';
 </script>
-<script type="module" src="/assets/js/app.min.js?v=20261202-16"></script>
-<script type="module" src="/assets/js/fx.min.js?v=20261202-16"></script>
+<script type="module" src="/assets/js/app.min.js?v=20261202-17"></script>
+<script type="module" src="/assets/js/fx.min.js?v=20261202-17"></script>
 <script>
   if (!/[?&]print=1(?:&|$)/.test(location.search) && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     /* 只注册更新，不强制刷新页面：新版本在下次自然进入时生效，避免访问瞬间闪一下。 */
