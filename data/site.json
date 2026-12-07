@@ -55,16 +55,6 @@
       "order": 3,
       "status": "published",
       "updatedAt": "2026-11-27T15:33:14.892Z"
-    },
-    {
-      "id": "business",
-      "label": "合作",
-      "type": "route",
-      "target": "business",
-      "visible": true,
-      "order": 4,
-      "status": "published",
-      "updatedAt": "2026-12-02T08:46:23.443Z"
     }
   ],
   "branches": [
@@ -1710,18 +1700,7 @@
     ],
     "updatedAt": "2026-11-28T09:33:38.213Z"
   },
-  "notices": [
-    {
-      "title": "Welcome everyone",
-      "text": "你好！我是孙志昊，欢迎浏览本人个人网站！\n\n在此网站你可了解我个人情况，同时为访客准备了个人工具箱，就目前为止，已纳入文档转换，汇率转换等功能，后续会持续上新！\n\n另外，如果您正在招一名认真负责、善于交流的实习生，请联系我！\n如果您正为竞赛项目人员发愁、想找一位责任担当、技术过硬的队友，请联系我！\n如果你对前端/后端/嵌入式或 AI/Agents应用有较深造诣 ，愿意一起学习，互帮互助，请联系我！\n包括但不会限于以上情况，欢迎交流！\n\n如果您在浏览完此站后，有想要定制个人或官方网站的想法，欢迎进行商务合作！\n\n此外，如果本站内容侵犯了你的隐私，或给你带来困扰和不便，请及时联系我，我会尽快核实并处理。",
-      "time": "2026.12.3",
-      "id": "notice-welcome-everyone-u17f",
-      "status": "published",
-      "visible": true,
-      "order": 0,
-      "updatedAt": "2026-12-02T14:22:09.664Z"
-    }
-  ],
+  "notices": [],
   "settings": {
     "sessionHours": 4,
     "idleMinutes": 30,
