@@ -1,0 +1,11 @@
+/* 2026-12-21 全站修复层：对比度 / Agent / 卡片截断 / 菜单 */
+.v5-eyebrow{color:var(--ink)!important;font-weight:600;letter-spacing:.14em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+html[data-theme="light"] .v5-eyebrow{text-shadow:none}
+.v5-intro{color:var(--ink-2)!important}
+.v5-h1{position:relative;z-index:1}
+.ai-panel{background:var(--surface)!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ai-fab-bubble{pointer-events:auto!important;cursor:pointer}
+.ai-fab-bubble.is-dismissed{display:none!important}
+.v5-project-card p,.v5-card p,.fin-product h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+#nav:not(.is-open){pointer-events:none}
+@media (max-width:760px){.ai-fab-bubble{max-width:180px}.v5-eyebrow{font-size:15px}}

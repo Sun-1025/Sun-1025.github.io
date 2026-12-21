@@ -8,12 +8,12 @@
     "footer": "© 2026 孙志昊 · 静态站，GitHub Pages / Gitee Pages",
     "themeColor": "#0a0c0f",
     "accent": "#a9c2d6",
-    "version": "5.0.0",
+    "version": "6.0.0",
     "bio": {
       "oneLine": "很多东西写不进简历，也加不了综测，但是它们已经融入我的生命，组成现在勇敢的自己。",
-      "paragraph": "熟练运用AI/Agent，熟悉 SQL Server、C/C++，正在补 Web、嵌入式与物联网知识。在Agents辅助下独立完成个人主页、在线工具箱的搭建，个人参与过家用语音监测系统、图书管理系统项目，也担当小小物理学家探险队的主要负责人及课程设计，良好的语言表达。"
+      "paragraph": "熟练运用 AI / Agent，熟悉 SQL Server、C/C++，正在补 Web、嵌入式与物联网知识。在 Agent 辅助下独立完成个人主页、在线工具箱的搭建，个人参与过家用语音监测系统、图书管理系统项目，也担当小小物理学家探险队的主要负责人及课程设计，良好的语言表达。"
     },
-    "updatedAt": "2026-11-28T08:46:03.171Z"
+    "updatedAt": "2026-12-21T10:10:00.000Z"
   },
   "nav": [
     {
@@ -157,7 +157,7 @@
         },
         {
           "k": "技术栈",
-          "v": "SQL Server / C / C++/Agents"
+          "v": "SQL Server / C / C++ / Agents"
         },
         {
           "k": "在做",
@@ -648,7 +648,7 @@
       "lead": "山高路远，行则将至",
       "lines": [
         "我的方向是嵌入式、物联网，也在往 AI / Agent 的方向学习。SQL Server、C、C++ 是手里的工具，ESP32、传感器和无线链路是正在补的课。",
-        "此站由我独立完成，遇到前后端和 UI 交互不兼容，前端用 AOS 滚动和响应式交互，后端用 GitHub Pages 与 Gitee Pages 双平台衔接，只追求下一次比这一次好。",
+        "此站由我独立完成，前端用 AOS 滚动和响应式交互，用 GitHub Pages 与 Gitee Pages 双平台静态托管，只追求下一次比这一次好。",
         "Plan · Do · Complete"
       ],
       "facts": [
@@ -689,7 +689,7 @@
         },
         {
           "t": "在学",
-          "d": "嵌入式、物联网系统，以及 AI / Agent进一步 应用。ESP32、传感器和无线链路在补，持续学习中..."
+          "d": "嵌入式、物联网系统，以及 AI / Agent 的进一步应用。ESP32、传感器和无线链路在补，持续学习中……"
         },
         {
           "t": "工作方式",
@@ -727,16 +727,6 @@
         "status": "published",
         "visible": true,
         "order": 0,
-        "updatedAt": "2026-11-24T13:56:57.235Z"
-      },
-      {
-        "label": "QQ",
-        "value": "1322816531",
-        "url": "https://wpa.qq.com/msgrd?v=3&uin=1322816531&site=qq&menu=yes",
-        "id": "contact-qq",
-        "status": "published",
-        "visible": true,
-        "order": 1,
         "updatedAt": "2026-11-24T13:56:57.235Z"
       },
       {
@@ -802,7 +792,7 @@
             "url": "https://github.com/Sun-1025/portfolio"
           },
           {
-            "text": "线上访问：",
+            "text": "线上访问",
             "url": "https://sunzhihaoai.top/"
           }
         ],
@@ -851,17 +841,17 @@
         "images": [
           {
             "src": "/uploads/1795700263652-cc79f9f2--2026-11-26-213733.png",
-            "alt": "在线工具箱旧版封面",
+            "alt": "在线工具箱封面",
             "caption": "工具箱最初的主视觉"
           }
         ],
         "links": [
           {
-            "text": "在线访问：",
+            "text": "在线访问工具箱",
             "url": "https://sunzhihaoai.top/#/tools"
           },
           {
-            "text": "查看源码（GitHub）：",
+            "text": "查看源码（GitHub）",
             "url": "https://github.com/Sun-1025/portfolio"
           }
         ],
@@ -906,7 +896,7 @@
         "images": [
           {
             "src": "/assets/covers/voice.svg",
-            "alt": "家用语音监测系统旧版封面",
+            "alt": "家用语音监测系统封面",
             "caption": "语音监测最初的主视觉"
           }
         ],
@@ -956,7 +946,7 @@
         "images": [
           {
             "src": "/uploads/1795702504203-233dd0a6--2026-11-26-221446.png",
-            "alt": "C/C++ 图书管理系统旧版封面",
+            "alt": "C/C++ 图书管理系统封面",
             "caption": "图书管理系统最初的主视觉"
           }
         ],
@@ -1004,7 +994,7 @@
         "org": "东营区图书馆 × 山东石油化工学院信息科学与工程学院合作公益项目",
         "period": "2026 年 10 月开讲——至今",
         "role": "项目负责人 / 课程设计 / 活动策划",
-        "summary": "面向小学生开设的物理科普公益项目，由东营区图书馆与山东石油化工学院信息科学与工程学院联合打造；由我负责课程设计、主讲授课与志愿团队协调，已开展多期课程，累计服务超 100 +儿童，内容覆盖浮力、摩擦力、磁力、声音等基础物理主题。",
+        "summary": "面向小学生开设的物理科普公益项目，由东营区图书馆与山东石油化工学院信息科学与工程学院联合打造；由我负责课程设计、主讲授课与志愿团队协调，已开展多期课程，累计服务超 100+ 名儿童，内容覆盖浮力、摩擦力、磁力、声音等基础物理主题。",
         "tags": [
           "公益实践、科普课程、课程设计、现场授课、志愿团队、物理实验"
         ],
@@ -1018,7 +1008,7 @@
         ],
         "links": [
           {
-            "text": "图书馆推文：",
+            "text": "图书馆推文",
             "url": "https://mp.weixin.qq.com/s/j9UAwF2zcOXR6Kd-za4XYQ"
           }
         ],
@@ -1041,10 +1031,10 @@
           },
           {
             "h": "五、阶段成果与后续计划",
-            "p": "截至目前，项目已累计完成多期课程，由我和其他主讲共同完成授课，累计服务超 100 +儿童。课程获得了图书馆、学院方面以及家长和儿童的正面反馈。\n项目后续还会继续推进，计划补充更多基础物理实验主题，完善实验材料清单、课堂流程和志愿者分工，让更多孩子能够通过动手实验的方式接触科学。"
+            "p": "截至目前，项目已累计完成多期课程，由我和其他主讲共同完成授课，累计服务超 100+ 名儿童。课程获得了图书馆、学院方面以及家长和儿童的正面反馈。\n项目后续还会继续推进，计划补充更多基础物理实验主题，完善实验材料清单、课堂流程和志愿者分工，让更多孩子能够通过动手实验的方式接触科学。"
           }
         ],
-        "result": "一个持续运行的校地合作物理科普公益项目：已完成多期课程、服务超 100 +儿童，并在课堂反馈中持续迭代实验内容、授课节奏与志愿组织方式。",
+        "result": "一个持续运行的校地合作物理科普公益项目：已完成多期课程、服务超 100+ 名儿童，并在课堂反馈中持续迭代实验内容、授课节奏与志愿组织方式。",
         "cover": "/assets/photos/projects/physics-01.webp",
         "status": "published",
         "visible": true,
@@ -1204,7 +1194,7 @@
     {
       "id": "travel",
       "title": "旅行",
-      "lead": "我要作\n游历天下的徐霞客！\n遨游东方的马可波罗！\n徒步世界的卡尔布什比！\n",
+      "lead": "我要做\n游历天下的徐霞客！\n遨游东方的马可波罗！\n徒步世界的卡尔·布什比！\n",
       "intro": "\n旅行的意义，不只是去看看别处的特色和风土人情，拍几张打卡的照片。更多的时候，是让自己重新感知这个世界：感知人与人之间的交集，感知一座城市真实的生活节奏，也感知那些平时容易被忽略的美好。\n\n旅行对我来说，也是一种放松 —— 不是把行程排满，赶场似的跑遍景点，而是让心慢下来。清晨去逛当地的早市，听街边的方言；傍晚沿着老城的街道走，看夕阳落在老房子的瓦上；甚至只是坐一趟环城的公交，看窗外的人和事晃过去，都是独属于这座城市的印记。\n\n在旅途中，我遇见过很多人，听过很多事，也和很好的朋友一起看过一些真正美好的地方。那些时刻不一定记得每一个细节，却会留在身体里，变成之后继续往前走的力气。走过的城市越多，越明白世界的广阔，也越清楚自己想要的是什么。\n\n这一页收纳了多座我走过的城市。点开每一座城市，会看到各自的照片，也会看到那一次具体的记忆。它们不是地图上冰冷的坐标，是我脚步踩过的、带着温度的地方。以后还会去更多地方，把这一页填得更满。",
       "ratio": "4:3",
       "cover": "/uploads/1795790922045-316482be--_20261127224815_185_4.jpg",
@@ -1713,7 +1703,7 @@
     "intro": "你不为赚钱付出辛苦，就得为省钱烦恼。",
     "market": {
       "source": "东方财富 · 腾讯行情",
-      "updatedAt": "2026-11-30T05:30:39.882Z",
+      "updatedAt": "2026-11-30T15:00:00+08:00",
       "indices": [
         {
           "id": "sse",
@@ -2513,16 +2503,11 @@
       {
         "name": "永赢科技智选混合C",
         "kind": "fund",
-        "code": "022365",
         "market": "公募基金",
         "currency": "CNY",
-        "cost": 5098.21,
-        "shares": 0,
-        "price": 0,
-        "value": 3515.04,
-        "chartImage": "",
-        "chartCaption": "",
-        "note": "盈亏按当前市值 − 投入本金计算。",
+        "cost": 53.2138,
+        "value": 36.6891,
+        "note": "金额已隐藏，仅显示收益率；数据截至 2026-11-29 历史记录。",
         "visible": true,
         "order": 0,
         "id": "finance-product-c-a3xx",
@@ -2532,16 +2517,11 @@
       {
         "name": "中航机遇领航混合C",
         "kind": "fund",
-        "code": "018957",
         "market": "公募基金",
         "currency": "CNY",
-        "cost": 4100,
-        "shares": 0,
-        "price": 0,
-        "value": 1995.63,
-        "chartImage": "",
-        "chartCaption": "",
-        "note": "盈亏按当前市值 − 投入本金计算。",
+        "cost": 42.7947,
+        "value": 20.8299,
+        "note": "金额已隐藏，仅显示收益率；数据截至 2026-11-29 历史记录。",
         "visible": true,
         "order": 1,
         "id": "finance-product-c-h3yq",
@@ -2551,16 +2531,11 @@
       {
         "name": "银华集成电路混合C",
         "kind": "fund",
-        "code": "013841",
         "market": "公募基金",
         "currency": "CNY",
-        "cost": 544,
-        "shares": 0,
-        "price": 0,
-        "value": 350.33,
-        "chartImage": "",
-        "chartCaption": "",
-        "note": "盈亏按当前市值 − 投入本金计算。",
+        "cost": 5.6781,
+        "value": 3.6567,
+        "note": "金额已隐藏，仅显示收益率；数据截至 2026-11-29 历史记录。",
         "visible": true,
         "order": 2,
         "id": "finance-product-c-1f2p",
@@ -2570,16 +2545,11 @@
       {
         "name": "交银优选回报灵活配置混合C",
         "kind": "fund",
-        "code": "519771",
         "market": "公募基金",
         "currency": "CNY",
-        "cost": 3298.2,
-        "shares": 0,
-        "price": 0,
-        "value": 2013.51,
-        "chartImage": "",
-        "chartCaption": "",
-        "note": "盈亏按当前市值 − 投入本金计算。",
+        "cost": 34.4257,
+        "value": 21.0165,
+        "note": "金额已隐藏，仅显示收益率；数据截至 2026-11-29 历史记录。",
         "visible": true,
         "order": 3,
         "id": "finance-product-c-zwq3",
@@ -2589,16 +2559,11 @@
       {
         "name": "易方达瑞享灵活配置混合E",
         "kind": "fund",
-        "code": "001438",
         "market": "公募基金",
         "currency": "CNY",
-        "cost": 3298.2,
-        "shares": 0,
-        "price": 0,
-        "value": 1614.3,
-        "chartImage": "",
-        "chartCaption": "",
-        "note": "盈亏按当前市值 − 投入本金计算。",
+        "cost": 34.4257,
+        "value": 16.8496,
+        "note": "金额已隐藏，仅显示收益率；数据截至 2026-11-29 历史记录。",
         "visible": true,
         "order": 4,
         "id": "finance-product-e-vf03",
@@ -2608,16 +2573,11 @@
       {
         "name": "易方达全球成长精选混合(QDII)C",
         "kind": "fund",
-        "code": "012922",
         "market": "公募基金",
         "currency": "CNY",
-        "cost": 70,
-        "shares": 0,
-        "price": 0,
-        "value": 49.11,
-        "chartImage": "",
-        "chartCaption": "",
-        "note": "盈亏按当前市值 − 投入本金计算。",
+        "cost": 0.7306,
+        "value": 0.5126,
+        "note": "金额已隐藏，仅显示收益率；数据截至 2026-11-29 历史记录。",
         "visible": true,
         "order": 5,
         "id": "finance-product-qdii-c-8i1v",
@@ -2627,16 +2587,11 @@
       {
         "name": "易方达全球成长精选混合(QDII)A",
         "kind": "fund",
-        "code": "012920",
         "market": "公募基金",
         "currency": "CNY",
-        "cost": 60,
-        "shares": 0,
-        "price": 0,
-        "value": 42.7,
-        "chartImage": "",
-        "chartCaption": "",
-        "note": "盈亏按当前市值 − 投入本金计算。",
+        "cost": 0.6263,
+        "value": 0.4457,
+        "note": "金额已隐藏，仅显示收益率；数据截至 2026-11-29 历史记录。",
         "visible": true,
         "order": 6,
         "id": "finance-product-qdii-a-3mcy",
@@ -2651,7 +2606,7 @@
         "source": "财联社",
         "time": "2026-11-30 07:56",
         "summary": "国常会专题研究资本市场投融资综合改革，围绕稳市机制、分红回购、中长期资金入市等作出系统部署。",
-        "url": "http://finance.eastmoney.com/a/202611303942582228.html",
+        "url": "https://finance.eastmoney.com/a/202611303942582228.html",
         "status": "published",
         "visible": true,
         "order": 0,
@@ -2663,7 +2618,7 @@
         "source": "上海证券报",
         "time": "2026-11-30 06:18",
         "summary": "沪深北交易所将融资保证金比例下限从100%降低至80%，11月30日起实施，新开仓与存量未了结合约同步适用。",
-        "url": "http://finance.eastmoney.com/a/202611303942548878.html",
+        "url": "https://finance.eastmoney.com/a/202611303942548878.html",
         "status": "published",
         "visible": true,
         "order": 1,
@@ -2675,7 +2630,7 @@
         "source": "券商中国",
         "time": "2026-11-30 02:50",
         "summary": "中信证券认为本轮是历史级急调、去杠杆接近尾声；国泰海通认为单边无序下跌结束，跨年行情值得关注。",
-        "url": "http://finance.eastmoney.com/a/202611293942536882.html",
+        "url": "https://finance.eastmoney.com/a/202611293942536882.html",
         "status": "published",
         "visible": true,
         "order": 2,
@@ -2689,12 +2644,12 @@
     "title": "网站定制开发",
     "tagline": "用技术，创造更大的可能",
     "en": "TECHNOLOGY CREATES A BETTER FUTURE",
-    "subEn": "IDEAS TO ONLINE",
+    "subEn": "FROM IDEA TO ONLINE",
     "lead": "好品质，总会遇到有眼光的人；好服务，总会遇到懂欣赏的人！",
     "leadExtra": "一拍即合，共创未来！",
     "servicesKicker": "SERVICES / 服务",
     "servicesTitle": "三种合作方式",
-    "servicesLead": "从静态展示到复杂业务系统，可按需选择方案，也能从零开始一起梳理。",
+    "servicesLead": "从静态展示到带后台的功能站，可按需选择方案，也能从零开始一起梳理。",
     "capabilitiesKicker": "WHAT YOU GET / 交付",
     "capabilitiesTitle": "每一单都包含",
     "capabilitiesLead": "我们是创造者、是梦想的实现者，和传统的昨天告别、向规范的未来迈进。",
@@ -2704,8 +2659,8 @@
     "contactNote": "非诚勿扰",
     "contactName": "孙先生",
     "contactRole": "商务对接",
-    "phone": "13173363730",
-    "email": "1322816531@qq.com",
+    "phone": "",
+    "email": "",
     "motto": "用心，对待每一次服务",
     "values": [
       "专业",
@@ -2720,7 +2675,7 @@
       },
       {
         "title": "技术领先",
-        "desc": "现代前端与全栈技术"
+        "desc": "现代前端与后端基础"
       },
       {
         "title": "高效交付",
@@ -2785,7 +2740,7 @@
         "no": "02",
         "code": "FULLSTACK",
         "icon": "stack",
-        "name": "全栈开发站",
+        "name": "功能开发站",
         "price": 2500,
         "priceNote": "元起",
         "summary": "功能完善 · 高效稳定",
@@ -2814,8 +2769,8 @@
         "name": "复杂系统",
         "price": 5000,
         "priceNote": "元起",
-        "summary": "定制化方案 · 高并发支持",
-        "intro": "适合多角色、复杂业务逻辑和高并发访问的系统项目。先梳理架构，再分阶段交付，保证系统能持续运行和扩展。",
+        "summary": "定制化方案 · 分阶段交付",
+        "intro": "适合多角色、复杂业务逻辑的系统项目。先梳理架构，再分阶段交付，保证系统能持续运行和扩展。",
         "features": [
           "系统架构设计",
           "业务逻辑开发",
@@ -2829,7 +2784,7 @@
           "性能调优与长期维护"
         ],
         "timeline": "沟通后确认",
-        "bestFor": "业务系统 · 管理平台 · 高并发服务",
+        "bestFor": "业务系统 · 管理平台 · 定制功能",
         "note": "按项目范围、并发量和维护周期评估，最终报价以确认范围为准。"
       }
     ]
@@ -2838,20 +2793,20 @@
     "name": "孙志昊",
     "role": "AI 应用开发实习生",
     "tagline": "Agent 应用 · 前端开发",
-    "location": "山东东营 · 河北承德",
-    "status": "汉族 · 共青团员 · 在读学生",
-    "phone": "18600632080",
-    "email": "1322816531@qq.com",
-    "wechat": "chgh740905",
+    "location": "现居山东东营 · 籍贯河北承德",
+    "status": "在读学生",
+    "phone": "",
+    "email": "",
+    "wechat": "",
     "github": "https://github.com/Sun-1025",
     "site": "https://sunzhihaoai.top",
     "avatar": "/assets/avatars/avatar.jpg?v=20261202-6",
-    "summary": "具备突出的创新思维与创造力，善于迸发新颖想法与独到观点，为企业挖掘全新发展机遇。拥有扎实的市场开拓能力，能够积极拓展业务版图，助力企业稳步提升市场份额。",
+    "summary": "山东石油化工学院 2025 级物联网工程在读，方向为 AI / Agent 应用与前端开发。独立完成个人站点与在线工具箱，参与图书管理系统、家用语音监测系统开发，并负责公益物理课程设计与授课；做事踏实，能把需求拆解后逐项落地、测试交付。",
     "sectionOrder": "教育背景,项目经历,实践经历,校园经历,专业技能,个人优势",
     "downloadLabel": "下载简历 PDF",
     "downloadNote": "A4 · 一页 · 更新于",
     "downloadFile": "/assets/files/resume.pdf",
-    "updatedAt": "2026-12-02 20:05",
+    "updatedAt": "2026-12-21",
     "visible": true,
     "items": [
       {

@@ -39,8 +39,9 @@
     });
   }
 </script>
-<link rel="stylesheet" href="/assets/css/site.min.css?v=20261202-16">
-<link rel="modulepreload" href="/assets/js/app.min.js?v=20261202-16">
+<link rel="stylesheet" href="/assets/css/site.min.css?v=20261221-1">
+<link rel="modulepreload" href="/assets/js/app.min.js?v=20261221-1">
+<link rel="stylesheet" href="/assets/css/fixes.css?v=20261221-1">
 </head>
 <body>
 <a class="skip-link" href="#view">跳到主要内容</a>
@@ -87,7 +88,7 @@
   window.SZH_AI_ENDPOINT = '';
   window.SZH_GUESTBOOK_ENDPOINT = '';
 </script>
-<script type="module" src="/assets/js/app.min.js?v=20261202-16"></script>
+<script type="module" src="/assets/js/app.min.js?v=20261221-1"></script>
 <script type="module" src="/assets/js/fx.min.js?v=20261202-16"></script>
 <script>
   if (!/[?&]print=1(?:&|$)/.test(location.search) && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
@@ -95,6 +96,7 @@
     navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function () {});
   }
 </script>
+<script src="/assets/js/fixes.js?v=20261221-1" defer></script>
 </body>
 </html>
 
