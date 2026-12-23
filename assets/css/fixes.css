@@ -9,3 +9,8 @@ html[data-theme="light"] .v5-eyebrow{text-shadow:none}
 .v5-project-card p,.v5-card p,.fin-product h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
 #nav:not(.is-open){pointer-events:none}
 @media (max-width:760px){.ai-fab-bubble{max-width:180px}.v5-eyebrow{font-size:15px}}
+
+/* 2026-12-23 v6.1.0: 移动端顶栏 / 骨架 / 减少动态 */
+.static-skeleton{max-width:760px;margin:12vh auto;padding:0 20px;line-height:1.8}
+@media (max-width:760px){.bar-tool{display:none}.topbar{gap:8px}.brand-text small{display:none}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.site-scan,.site-noise{display:none}}

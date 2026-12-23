@@ -3,17 +3,17 @@
     "title": "孙志昊 · 个人网站",
     "brand": "孙志昊",
     "tagline": "不被定义",
-    "description": "在读山东石油化工学院 2025 级物联网工程专业学生，这里记录我做过的项目、实践、兴趣，以及个人工具和校园经历。",
+    "description": "山东石油化工学院 2025 级物联网工程。AI 应用开发 / Agent 工程与嵌入式双线，记录项目、实践、兴趣和自己写的小工具。",
     "avatar": "/assets/portrait-id-cream.webp",
     "footer": "© 2026 孙志昊 · 静态站，GitHub Pages / Gitee Pages",
     "themeColor": "#0a0c0f",
     "accent": "#a9c2d6",
-    "version": "6.0.0",
+    "version": "6.1.0",
     "bio": {
       "oneLine": "很多东西写不进简历，也加不了综测，但是它们已经融入我的生命，组成现在勇敢的自己。",
       "paragraph": "熟练运用 AI / Agent，熟悉 SQL Server、C/C++，正在补 Web、嵌入式与物联网知识。在 Agent 辅助下独立完成个人主页、在线工具箱的搭建，个人参与过家用语音监测系统、图书管理系统项目，也担当小小物理学家探险队的主要负责人及课程设计，良好的语言表达。"
     },
-    "updatedAt": "2026-12-21T10:10:00.000Z"
+    "updatedAt": "2026-12-23T08:15:00.000Z"
   },
   "nav": [
     {
@@ -100,11 +100,11 @@
     },
     {
       "id": "interest",
-      "label": "兴趣",
+      "label": "探索",
       "type": "builtin",
       "visible": true,
       "order": 5,
-      "description": "六格兴趣与照片",
+      "description": "兴趣与照片",
       "status": "published",
       "updatedAt": "2026-11-24T13:56:57.235Z"
     },
@@ -720,14 +720,14 @@
     },
     "contacts": [
       {
-        "label": "邮箱",
-        "value": "1322816531@qq.com",
-        "url": "mailto:1322816531@qq.com",
-        "id": "contact-邮箱",
+        "label": "学校邮箱",
+        "value": "sunzhihao@sdipct.edu.cn",
+        "url": "mailto:sunzhihao@sdipct.edu.cn",
+        "id": "contact-email",
         "status": "published",
         "visible": true,
         "order": 0,
-        "updatedAt": "2026-11-24T13:56:57.235Z"
+        "updatedAt": "2026-12-23T08:15:00.000Z"
       },
       {
         "label": "GitHub",
@@ -736,8 +736,8 @@
         "id": "contact-github",
         "status": "published",
         "visible": true,
-        "order": 2,
-        "updatedAt": "2026-11-24T13:56:57.235Z"
+        "order": 1,
+        "updatedAt": "2026-12-23T08:15:00.000Z"
       },
       {
         "label": "Gitee",
@@ -746,18 +746,18 @@
         "id": "contact-gitee",
         "status": "published",
         "visible": true,
-        "order": 3,
-        "updatedAt": "2026-11-24T13:56:57.235Z"
+        "order": 2,
+        "updatedAt": "2026-12-23T08:15:00.000Z"
       },
       {
-        "label": "微信",
-        "value": "暂密",
-        "url": "",
-        "id": "contact-微信",
+        "label": "个人网站",
+        "value": "sunzhihaoai.top",
+        "url": "https://sunzhihaoai.top",
+        "id": "contact-site",
         "status": "published",
         "visible": true,
-        "order": 4,
-        "updatedAt": "2026-11-24T13:56:57.235Z"
+        "order": 3,
+        "updatedAt": "2026-12-23T08:15:00.000Z"
       }
     ],
     "campus": []
@@ -766,6 +766,137 @@
     "title": "项目与经历",
     "intro": "项目放在经历里：本站、工具箱、语音监测、图书管理，还有一门公益课。下面按顺序写做过什么、我负责哪一段、最后留下什么。",
     "cases": [
+      {
+        "id": "case-sdipcode",
+        "title": "Sdipcode 实验批改模块",
+        "kind": "项目",
+        "category": "AI / 教学系统",
+        "number": "06",
+        "org": "山东石油化工学院",
+        "period": "2026.12 — 至今",
+        "role": "主导开发",
+        "summary": "为学校教学系统做的实验批改模块：OCR 手写识别、AI 自动批改、Harness 判分引擎、教师复核界面与前端交互，把批改从重复劳动变成可复核的流程。",
+        "tags": [
+          "OCR",
+          "AI 批改",
+          "Harness",
+          "教师复核"
+        ],
+        "images": [],
+        "links": [],
+        "sections": [
+          {
+            "title": "在做什么",
+            "body": "学生手写实验报告先经 OCR 识别，再由 AI 按评分标准逐项判分并给出证据；低置信或临界分数自动转教师复核，教师改分后回写审计记录。"
+          },
+          {
+            "title": "为什么",
+            "body": "矢志向学，厚积薄发——把自己被批改的体验，做成老师和学生都更省力的工具。"
+          }
+        ],
+        "result": "实验批改链路持续迭代中，服务于学校教学系统。",
+        "cover": "",
+        "status": "published",
+        "visible": true,
+        "order": -6,
+        "updatedAt": "2026-12-23T08:15:00.000Z"
+      },
+      {
+        "id": "case-audit-agent",
+        "title": "可审计的实验报告智能批改 Agent",
+        "kind": "参赛作品",
+        "category": "AI Agent",
+        "number": "07",
+        "org": "个人项目",
+        "period": "2026.12 — 至今",
+        "role": "独立开发",
+        "summary": "批改有据：每条扣分都附原文证据链，教师复核队列承接临界与低置信报告，一致性实验室用基准集量化判分稳定性。",
+        "tags": [
+          "Agent",
+          "证据链",
+          "一致性实验室",
+          "可审计"
+        ],
+        "images": [],
+        "links": [],
+        "sections": [
+          {
+            "title": "设计",
+            "body": "自动出分不是终点：证据链让学生能申诉、老师能复核，一致性实验室用 MAE、命中率等指标验证判分不飘。"
+          },
+          {
+            "title": "进展",
+            "body": "TRAE AI 全国大学生创造力大赛学习科研赛道参赛作品；全国大学生软件创新大赛筹备中。"
+          }
+        ],
+        "result": "参赛作品持续打磨中。",
+        "cover": "",
+        "status": "published",
+        "visible": true,
+        "order": -5,
+        "updatedAt": "2026-12-23T08:15:00.000Z"
+      },
+      {
+        "id": "case-agent-center",
+        "title": "多 Agent 指挥中心与云端沙盒",
+        "kind": "项目",
+        "category": "AI Agent / 工具",
+        "number": "08",
+        "org": "个人项目",
+        "period": "2026.12 — 至今",
+        "role": "设计 · Muse 协作搭建",
+        "summary": "统一调度 Claude、Codex、豆包、TRAE 等 Agent 的状态、额度与派活合并；云端免费服务器常驻 Claude Code 与 Codex 接 DeepSeek 后端，自研协议转换代理、守护自愈，随时待命。",
+        "tags": [
+          "多 Agent",
+          "调度",
+          "云端沙盒",
+          "DeepSeek"
+        ],
+        "images": [],
+        "links": [],
+        "sections": [
+          {
+            "title": "想法",
+            "body": "Agent 越多越需要指挥：谁空闲、谁在忙、额度还剩多少，一眼看清；派活只进各自的专注对话，不串话。"
+          }
+        ],
+        "result": "已在日常开发与竞赛推进中使用。",
+        "cover": "",
+        "status": "published",
+        "visible": true,
+        "order": -4,
+        "updatedAt": "2026-12-23T08:15:00.000Z"
+      },
+      {
+        "id": "case-math",
+        "title": "数学建模备赛",
+        "kind": "实践",
+        "category": "数学建模",
+        "number": "11",
+        "org": "个人备赛",
+        "period": "2026.12 — 至今",
+        "role": "备赛 / 资料整理",
+        "summary": "整理数学建模（美赛）历年 O 奖 / M 奖论文资料，拆解建模思路与论文结构，为美赛备赛做积累；同时推进大创红旅赛道与实习投递准备。",
+        "tags": [
+          "数学建模",
+          "美赛",
+          "大创红旅"
+        ],
+        "images": [],
+        "links": [],
+        "sections": [
+          {
+            "title": "在做什么",
+            "body": "读优秀论文不是抄答案，是学怎么把真实问题翻译成模型、再把模型讲成论文。"
+          }
+        ],
+        "result": "备赛积累中。",
+        "cover": "",
+        "status": "published",
+        "visible": true,
+        "order": -1,
+        "updatedAt": "2026-12-23T08:15:00.000Z"
+      },
       {
         "id": "case-site",
         "title": "个人简介及作品集站点",
@@ -1700,7 +1831,7 @@
   },
   "finance": {
     "title": "理财",
-    "intro": "你不为赚钱付出辛苦，就得为省钱烦恼。",
+    "intro": "个人学习记录，不构成投资建议。你不为赚钱付出辛苦，就得为省钱烦恼。",
     "market": {
       "source": "东方财富 · 腾讯行情",
       "updatedAt": "2026-11-30T15:00:00+08:00",
@@ -2638,7 +2769,44 @@
       }
     ]
   },
-  "honors": [],
+  "honors": [
+    {
+      "id": "honor-trea",
+      "title": "TRAE AI 全国大学生创造力大赛",
+      "detail": "学习科研赛道参赛作品《批改有据》",
+      "period": "2026.12",
+      "status": "published",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "honor-sw",
+      "title": "全国大学生软件创新大赛",
+      "detail": "筹备中",
+      "period": "2026.12 — 2027.01",
+      "status": "published",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "honor-xiangjiang",
+      "title": "智赋香江 AI 智能体应用大赛",
+      "detail": "筹备中",
+      "period": "2026.12 — 2027.01",
+      "status": "published",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "honor-github-student",
+      "title": "GitHub Student Developer Pack",
+      "detail": "学生认证已通过",
+      "period": "2026.12",
+      "status": "published",
+      "visible": true,
+      "order": 4
+    }
+  ],
   "business": {
     "kicker": "06 / BUSINESS",
     "title": "网站定制开发",
@@ -2791,22 +2959,22 @@
   },
   "resume": {
     "name": "孙志昊",
-    "role": "AI 应用开发实习生",
-    "tagline": "Agent 应用 · 前端开发",
-    "location": "现居山东东营 · 籍贯河北承德",
+    "role": "AI 应用开发 / Agent 工程实习生",
+    "tagline": "Agent 应用 · 前端开发 · 嵌入式 / 物联网",
+    "location": "山东东营",
     "status": "在读学生",
     "phone": "",
-    "email": "",
+    "email": "sunzhihao@sdipct.edu.cn",
     "wechat": "",
     "github": "https://github.com/Sun-1025",
     "site": "https://sunzhihaoai.top",
     "avatar": "/assets/avatars/avatar.jpg?v=20261202-6",
-    "summary": "山东石油化工学院 2025 级物联网工程在读，方向为 AI / Agent 应用与前端开发。独立完成个人站点与在线工具箱，参与图书管理系统、家用语音监测系统开发，并负责公益物理课程设计与授课；做事踏实，能把需求拆解后逐项落地、测试交付。",
+    "summary": "山东石油化工学院 2025 级物联网工程在读，方向为 AI / Agent 应用开发与嵌入式双线。主导 Sdipcode 实验批改模块（OCR 手写识别、AI 自动批改、教师复核），独立完成个人站点、多 Agent 指挥中心与云端 Agent 沙盒。实习意向：AI 应用开发 / Agent 工程实习生，目标城市济南、青岛、东营，2027 年 1–6 月可到岗。",
     "sectionOrder": "教育背景,项目经历,实践经历,校园经历,专业技能,个人优势",
     "downloadLabel": "下载简历 PDF",
     "downloadNote": "A4 · 一页 · 更新于",
     "downloadFile": "/assets/files/resume.pdf",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-23",
     "visible": true,
     "items": [
       {
@@ -3005,6 +3173,24 @@
         "updatedAt": "2026-12-02T08:53:19.078Z",
         "summary": "",
         "place": "",
+        "status": "published"
+      },
+      {
+        "id": "resume-project-sdipcode",
+        "section": "项目经历",
+        "title": "Sdipcode 实验批改模块 / 可审计批改 Agent",
+        "role": "主导开发 · OCR / AI 批改 / 教师复核",
+        "period": "2026.12 — 至今",
+        "points": [
+          "链路设计｜OCR 手写识别 → AI 按 rubric 判分并附原文证据 → 低置信转教师复核 → 审计回写；一致性实验室量化判分稳定性。",
+          "参赛推进｜TRAE AI 全国大学生创造力大赛学习科研赛道参赛作品；全国大学生软件创新大赛、智赋香江 AI 智能体大赛筹备中。"
+        ],
+        "visible": true,
+        "order": 0,
+        "updatedAt": "2026-12-23T08:15:00.000Z",
+        "place": "山东东营",
+        "links": [],
+        "summary": "",
         "status": "published"
       }
     ]

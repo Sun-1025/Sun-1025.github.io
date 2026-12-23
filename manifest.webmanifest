@@ -1,0 +1,15 @@
+{
+  "name": "孙志昊 · AI Agent / 物联网工程",
+  "short_name": "孙志昊",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0c0f",
+  "theme_color": "#0a0c0f",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

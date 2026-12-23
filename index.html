@@ -3,25 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>孙志昊 · 物联网工程 / 嵌入式</title>
-<meta name="description" content="山东石油化工学院 2025 级物联网工程。记录项目、实践、兴趣和几个自己写的小工具。">
+<title>孙志昊 · AI Agent / 物联网工程</title>
+<meta name="description" content="山东石油化工学院 2025 级物联网工程。AI 应用开发 / Agent 工程与嵌入式双线：Sdipcode 实验批改、多 Agent 指挥中心、云端 Agent 沙盒，记录项目、实践与兴趣。">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<meta name="theme-color" content="#0a0c0f">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0c0f">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f8">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://sunzhihaoai.top/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="孙志昊 · 物联网工程 / 嵌入式">
+<meta property="og:site_name" content="孙志昊 · AI Agent / 物联网工程">
 <meta property="og:url" content="https://sunzhihaoai.top/">
-<meta property="og:title" content="孙志昊 · 物联网工程 / 嵌入式">
-<meta property="og:description" content="做嵌入式与物联网。项目、实践、兴趣，还有几个自己写的小工具。">
-<meta property="og:image" content="https://sunzhihaoai.top/assets/photos/campus/qingxie.webp">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="1200">
+<meta property="og:title" content="孙志昊 · AI Agent / 物联网工程">
+<meta property="og:description" content="不被定义，矢志向学，厚积薄发。AI Agent 与嵌入式双线，项目、实践、兴趣，还有几个自己写的小工具。">
+<meta property="og:image" content="https://sunzhihaoai.top/assets/og-card.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="孙志昊 · 物联网工程 / 嵌入式">
-<meta name="twitter:description" content="做嵌入式与物联网。项目、实践、兴趣，还有几个自己写的小工具。">
-<meta name="twitter:image" content="https://sunzhihaoai.top/assets/photos/campus/qingxie.webp">
+<meta name="twitter:title" content="孙志昊 · AI Agent / 物联网工程">
+<meta name="twitter:description" content="不被定义，矢志向学，厚积薄发。AI Agent 与嵌入式双线，项目、实践、兴趣，还有几个自己写的小工具。">
+<meta name="twitter:image" content="https://sunzhihaoai.top/assets/og-card.svg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
 <script>
@@ -33,15 +35,20 @@
 <script>
   // 静态站提前启动数据请求，避免等到主模块执行后才串行加载 site.json。
   if (document.documentElement.dataset.static === '1') {
-    window.__siteDataPromise = fetch('/data/site.json', { cache: 'no-store' }).then(function (res) {
+    window.__siteDataPromise = fetch('/data/site.json?v=20261223-1').then(function (res) {
       if (!res.ok) throw new Error('site data ' + res.status);
       return res.json();
     });
   }
 </script>
-<link rel="stylesheet" href="/assets/css/site.min.css?v=20261221-1">
-<link rel="modulepreload" href="/assets/js/app.min.js?v=20261221-1">
-<link rel="stylesheet" href="/assets/css/fixes.css?v=20261221-1">
+<link rel="stylesheet" href="/assets/css/site.min.css?v=20261223-1">
+<link rel="modulepreload" href="/assets/js/app.min.js?v=20261223-1">
+<link rel="stylesheet" href="/assets/css/fixes.css?v=20261223-1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","name":"孙志昊","url":"https://sunzhihaoai.top/","email":"mailto:sunzhihao@sdipct.edu.cn","affiliation":{"@type":"CollegeOrUniversity","name":"山东石油化工学院"},"knowsAbout":["AI Agent","物联网工程","嵌入式","OCR","前端开发"],"sameAs":["https://github.com/Sun-1025","https://gitee.com/SunZHAO1025"]},
+{"@type":"WebSite","name":"孙志昊 · AI Agent / 物联网工程","url":"https://sunzhihaoai.top/","inLanguage":"zh-CN"}]}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#view">跳到主要内容</a>
@@ -58,7 +65,7 @@
         <circle class="brand-mark-node" cx="37.8" cy="10.8" r="2.5"/>
       </svg>
     </span>
-    <span class="brand-text">孙志昊<small>EMBEDDED&nbsp;/&nbsp;IOT</small></span>
+    <span class="brand-text">孙志昊<small>AI AGENT&nbsp;/&nbsp;IOT</small></span>
   </a>
   <nav class="nav" id="nav" aria-label="主导航"></nav>
   <div class="bar-actions">
@@ -71,9 +78,6 @@
       <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
       <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.1A8.2 8.2 0 0 1 9.9 4a8.4 8.4 0 1 0 10.1 10.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
     </button>
-    <a class="admin-entry" href="http://localhost:8080/admin" aria-label="管理员登录" title="管理员登录">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 9.5a4.5 4.5 0 1 1-4.9-4.5M14.5 9.5 20 15v4h-4l-1.5-1.5M9.5 14.5 4 20H2v-2l7.5-7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="nav">
       <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="menu-line menu-line--a" d="M4 7.5h16" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="menu-line menu-line--b" d="M4 12h16" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="menu-line menu-line--c" d="M4 16.5h16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
     </button>
@@ -81,22 +85,33 @@
   <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
 </header>
 
-<main class="view" id="view" aria-live="polite"></main>
+<main class="view" id="view">
+  <section class="static-skeleton" aria-label="站点概览">
+    <h1>孙志昊 · AI Agent / 物联网工程</h1>
+    <p>不被定义。矢志向学，厚积薄发。</p>
+    <p>山东石油化工学院 2025 级物联网工程在读，AI 应用开发 / Agent 工程与嵌入式双线。主导 Sdipcode 实验批改模块（OCR 手写识别、AI 自动批改、教师复核），做过多 Agent 指挥中心与云端 Agent 沙盒。</p>
+    <nav aria-label="主要板块">
+      <a href="#/resume">简历</a> · <a href="#/internship">实习</a> · <a href="#/experience">经历</a> · <a href="#/interest">探索</a> · <a href="#/tools">工具箱</a>
+    </nav>
+    <p>联系：<a href="mailto:sunzhihao@sdipct.edu.cn">sunzhihao@sdipct.edu.cn</a> · <a href="https://github.com/Sun-1025">GitHub</a></p>
+  </section>
+  <noscript><p>本站交互需要 JavaScript；核心信息见上方，简历可直接下载：<a href="/assets/files/resume.pdf">resume.pdf</a></p></noscript>
+</main>
 <footer class="foot" id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
   window.SZH_AI_ENDPOINT = '';
   window.SZH_GUESTBOOK_ENDPOINT = '';
 </script>
-<script type="module" src="/assets/js/app.min.js?v=20261221-1"></script>
-<script type="module" src="/assets/js/fx.min.js?v=20261202-16"></script>
+<script type="module" src="/assets/js/app.min.js?v=20261223-1"></script>
+<script type="module" src="/assets/js/fx.min.js?v=20261223-1"></script>
 <script>
   if (!/[?&]print=1(?:&|$)/.test(location.search) && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     /* 只注册更新，不强制刷新页面：新版本在下次自然进入时生效，避免访问瞬间闪一下。 */
     navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function () {});
   }
 </script>
-<script src="/assets/js/fixes.js?v=20261221-1" defer></script>
+<script src="/assets/js/fixes.js?v=20261223-1" defer></script>
 </body>
 </html>
 

@@ -22,3 +22,7 @@
   new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('DOMContentLoaded',apply); apply();
 })();
+
+/* v6.1.0 图片懒加载兜底 */
+(function(){function lazy(){document.querySelectorAll('img:not([loading])').forEach(function(i){i.loading='lazy';i.decoding='async';});}
+new MutationObserver(lazy).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',lazy);})();
