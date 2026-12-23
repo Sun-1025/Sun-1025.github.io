@@ -8,7 +8,7 @@
     "footer": "© 2026 孙志昊 · 静态站，GitHub Pages / Gitee Pages",
     "themeColor": "#0a0c0f",
     "accent": "#a9c2d6",
-    "version": "6.1.0",
+    "version": "6.1.1",
     "bio": {
       "oneLine": "很多东西写不进简历，也加不了综测，但是它们已经融入我的生命，组成现在勇敢的自己。",
       "paragraph": "熟练运用 AI / Agent，熟悉 SQL Server、C/C++，正在补 Web、嵌入式与物联网知识。在 Agent 辅助下独立完成个人主页、在线工具箱的搭建，个人参与过家用语音监测系统、图书管理系统项目，也担当小小物理学家探险队的主要负责人及课程设计，良好的语言表达。"
@@ -866,6 +866,36 @@
         "visible": true,
         "order": -4,
         "updatedAt": "2026-12-23T08:15:00.000Z"
+      },
+      {
+        "id": "case-quotation",
+        "title": "报价系统",
+        "kind": "项目",
+        "category": "业务系统 / 开发交付",
+        "number": "09",
+        "org": "个人项目",
+        "period": "2026.12 — 至今",
+        "role": "开发与交付",
+        "summary": "报价系统的开发与交付：先定开发计划，再逐项完善功能模块、整理交付清单，把系统从能用到好用、好交接。",
+        "tags": [
+          "报价系统",
+          "功能模块",
+          "交付清单"
+        ],
+        "images": [],
+        "links": [],
+        "sections": [
+          {
+            "title": "在做什么",
+            "body": "按开发计划推进功能模块完善，同步维护交付清单，确保每一项功能都可验证、可交接。"
+          }
+        ],
+        "result": "功能模块完善中。",
+        "cover": "",
+        "status": "published",
+        "visible": true,
+        "order": -3,
+        "updatedAt": "2026-12-23T08:21:00.000Z"
       },
       {
         "id": "case-math",
