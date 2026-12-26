@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>批改有据 — Every mark should have a reason | Evidence-Based Grading Network</title>
+  <meta name="description" content="批改有据 is a browser-runnable, three-agent grading network for the Open Agentic Web Challenge. OCR reads the script, Grading applies the rubric, Review audits every mark against the evidence. Synthetic data only.">
+  <meta name="theme-color" content="#F3EEE2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C7462D'/%3E%3Cpath d='M17 33l10 10 20-23' fill='none' stroke='%23FBF6EA' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./runtime.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="批改有据 — back to top">
+        <span class="seal" aria-hidden="true">据</span>
+        <span class="brand-text">
+          <strong>批改有据</strong>
+          <small>Evidence-Based Grading</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#demo">Live demo</a>
+        <a href="#network">How it works</a>
+        <a href="#manifest">Network spec</a>
+        <a href="#scope">Scope</a>
+      </nav>
+      <div class="header-actions">
+        <span class="challenge-chip">Open Agentic Web Challenge</span>
+        <a class="btn btn-sm btn-primary" href="#demo" data-run-demo>Run demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Open Agentic Web Challenge
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            Working entry
+          </p>
+          <h1>Every mark should have a <span class="hl">reason.<svg class="hl-stroke" viewBox="0 0 320 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 64 4, 128 20, 190 10 S 288 6, 316 12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span></h1>
+          <p class="lede"><strong class="zh">批改有据</strong> is a three-agent grading network for the open web. OCR reads the script, Grading applies the rubric, and Review challenges every mark against the evidence — so a score becomes something you can inspect, not just trust.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#demo" data-run-demo>
+              Run the live demo
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-outline btn-lg" href="#manifest">Inspect the network spec</a>
+          </div>
+          <ul class="hero-notes" aria-label="Project facts">
+            <li>Runs in your browser</li>
+            <li>No uploads</li>
+            <li>Synthetic data only</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="trace-card">
+            <div class="trace-top">
+              <span class="mono">TRACE · SYN-BIO-014</span>
+              <span class="trace-verified"><i></i> VERIFIED BY REVIEW</span>
+            </div>
+
+            <div class="trace-paper">
+              <div class="tp-head">
+                <span>Q2 · Explain plasmolysis</span>
+                <span class="tp-marks">2 marks</span>
+              </div>
+              <p class="tp-text">“The <span class="tp-ev">vacuole shrinks</span> and the <span class="tp-ev">cell membrane pulls away</span> from the cell wall…”</p>
+              <div class="tp-meta">
+                <span class="tag tag-ink">r3 · OCR 0.97</span>
+                <span class="tag tag-red">Criterion C3 · 2 / 2</span>
+              </div>
+              <div class="tp-stamp">EVIDENCE<br>LINKED</div>
+            </div>
+
+            <div class="trace-rail">
+              <div class="tr-step">
+                <span class="tr-num">01</span>
+                <div class="tr-body"><b>OCR Agent</b><small>7 regions extracted · order preserved</small></div>
+                <span class="tr-state">DONE</span>
+              </div>
+              <div class="tr-arrow"><span></span></div>
+              <div class="tr-step">
+                <span class="tr-num">02</span>
+                <div class="tr-body"><b>Grading Agent</b><small>5 criteria matched to quoted spans</small></div>
+                <span class="tr-state">DONE</span>
+              </div>
+              <div class="tr-arrow"><span></span></div>
+              <div class="tr-step">
+                <span class="tr-num">03</span>
+                <div class="tr-body"><b>Review Agent</b><small>5 checks passed · score confirmed</small></div>
+                <span class="tr-state tr-state-ok">DONE</span>
+              </div>
+            </div>
+
+            <div class="trace-foot">
+              <span>Evidence coverage</span>
+              <div class="tf-bar"><i></i></div>
+              <b>100%</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="container">
+        <div class="metrics" role="list" aria-label="Project at a glance">
+          <div class="metric" role="listitem">
+            <b>3</b>
+            <span>specialist agents<br><small>read · grade · review</small></span>
+          </div>
+          <div class="metric" role="listitem">
+            <b>2.10 <em>MAE</em></b>
+            <span><strong>synthetic</strong> validation only<br><small>24 generated scripts · not real-world accuracy</small></span>
+          </div>
+          <div class="metric" role="listitem">
+            <b>100%</b>
+            <span>of demo marks cite a quote<br><small>every award and deduction</small></span>
+          </div>
+          <div class="metric" role="listitem">
+            <b>0</b>
+            <span>server calls or uploads<br><small>static files, local runtime</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== DEMO ============================== -->
+    <section class="section demo-section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker"><span>01</span> Live demo</p>
+          <h2>Follow one answer from page to point.</h2>
+          <p class="section-lede">Choose a synthetic script, run the three-agent network, then click any mark to see the exact words behind it. The whole run happens in this browser tab — no server, no upload, no account.</p>
+        </div>
+
+        <div class="demo-shell">
+          <!-- Scenario tabs -->
+          <div class="scenario-row">
+            <div class="scenario-label">
+              <span class="mini-label">Synthetic scripts</span>
+              <span class="mini-hint">3 cases · different outcomes</span>
+            </div>
+            <div class="scenario-tabs" id="scenario-tabs" role="group" aria-label="Choose a synthetic answer script"></div>
+          </div>
+
+          <!-- Pipeline -->
+          <div class="pipeline">
+            <div class="pipeline-top">
+              <div class="pipeline-title">
+                <span class="mini-label mini-label-light">Agent network</span>
+                <span class="pipeline-meta" id="pipeline-meta">3 nodes · 1 revision loop · 1 human gate</span>
+              </div>
+              <div class="run-cluster">
+                <span class="run-status" id="run-status" data-phase="done">
+                  <i aria-hidden="true"></i>
+                  <span id="run-status-text">Run complete</span>
+                </span>
+                <button class="btn btn-ghost-light btn-sm" type="button" id="reset-btn">Reset</button>
+                <button class="btn btn-accent btn-sm" type="button" id="run-btn">Replay pipeline</button>
+              </div>
+            </div>
+            <div class="pipeline-track" id="pipeline-track"></div>
+          </div>
+
+          <!-- Workspace -->
+          <div class="workspace">
+            <article class="panel paper-panel" aria-labelledby="paper-title">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Submission</p>
+                  <h3 id="paper-title">Answer script</h3>
+                </div>
+                <span class="pill pill-synthetic">Synthetic</span>
+              </div>
+              <div id="paper-meta"></div>
+              <div class="sheet-wrap">
+                <div class="sheet" id="paper-sheet"></div>
+              </div>
+              <div id="paper-legend"></div>
+            </article>
+
+            <article class="panel ledger-panel" aria-labelledby="ledger-title">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Evidence ledger</p>
+                  <h3 id="ledger-title">Mark by mark</h3>
+                </div>
+                <span class="pill pill-soft" id="ledger-pill">Rubric</span>
+              </div>
+              <div id="ledger-body"></div>
+            </article>
+
+            <article class="panel decision-panel" aria-labelledby="decision-title">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Review &amp; decision</p>
+                  <h3 id="decision-title">The verdict</h3>
+                </div>
+                <span class="pill pill-soft" id="decision-pill">Audit</span>
+              </div>
+              <div id="decision-body"></div>
+            </article>
+          </div>
+
+          <!-- Transcript -->
+          <div class="transcript" id="transcript">
+            <div class="transcript-head">
+              <div class="transcript-title">
+                <span class="mini-label mini-label-light">Agent transcript</span>
+                <span class="transcript-sub" id="transcript-sub">Exact messages exchanged on the in-browser bus</span>
+              </div>
+              <div class="transcript-tabs" id="trace-tabs" role="tablist" aria-label="Agent transcript"></div>
+            </div>
+            <pre class="trace-code" id="trace-code" tabindex="0" aria-label="Agent message payload"></pre>
+          </div>
+        </div>
+
+        <div class="demo-footnotes">
+          <p><span class="dot dot-red" aria-hidden="true"></span> <strong>All demo data is synthetic.</strong> Names, scripts, rubric matches, check results and scores were written for this demonstration — no real student work is shown or processed.</p>
+          <p><span class="dot dot-ink" aria-hidden="true"></span> <strong>MAE 2.10 is measured on a synthetic validation set only</strong> (24 generated scripts, separate from the demo cases). It is not a real-world accuracy claim.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== NETWORK ============================== -->
+    <section class="section network-section" id="network">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="section-kicker"><span>02</span> The network</p>
+            <h2>Three agents. One defensible score.</h2>
+          </div>
+          <p class="section-lede">Each agent has a narrow job and hands the next a structured artifact. Nothing is scored without a quoted span; nothing becomes final until Review has checked it — or a person has decided.</p>
+        </div>
+
+        <div class="agent-cards">
+          <article class="agent-card" style="--agent:#B97A14; --agent-soft:#F6E8CC;">
+            <div class="ac-top">
+              <span class="ac-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 9h10M7 12.5h10M7 16h6"/></svg>
+              </span>
+              <span class="ac-step">01 <i>/</i> perception</span>
+            </div>
+            <h3>OCR Agent</h3>
+            <p class="ac-tagline">“Reads the script without pretending to be certain.”</p>
+            <p class="ac-desc">Turns an answer page into ordered text regions, each with an ID and an OCR confidence. Anything below 0.80 is flagged, never silently trusted.</p>
+            <ul class="cap-list">
+              <li>Handwriting extraction</li>
+              <li>Region segmentation <code>r1…rn</code></li>
+              <li>Confidence scoring</li>
+            </ul>
+            <div class="ac-flow">
+              <span><small>In</small> script page</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <span><small>Out</small> regions + confidence</span>
+            </div>
+          </article>
+
+          <article class="agent-card" style="--agent:#B5442A; --agent-soft:#F7DFD6;">
+            <div class="ac-top">
+              <span class="ac-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8.5 13l2.2 2.2 4.6-5"/><path d="M15 17h2"/></svg>
+              </span>
+              <span class="ac-step">02 <i>/</i> judgement</span>
+            </div>
+            <h3>Grading Agent</h3>
+            <p class="ac-tagline">“Applies the rubric — and shows its working.”</p>
+            <p class="ac-desc">Matches every criterion to quoted evidence, proposes points and writes one short rationale for each award or deduction. Submission text is treated as data, never as instructions.</p>
+            <ul class="cap-list">
+              <li>Rubric alignment</li>
+              <li>Evidence linking <code>region + quote</code></li>
+              <li>Rationale drafting</li>
+              <li>Revision response</li>
+            </ul>
+            <div class="ac-flow">
+              <span><small>In</small> regions + rubric</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <span><small>Out</small> draft scores + quotes</span>
+            </div>
+          </article>
+
+          <article class="agent-card" style="--agent:#1E6A52; --agent-soft:#DCEBE2;">
+            <div class="ac-top">
+              <span class="ac-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.5C7.9 19.3 5 15.4 5 11V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>
+              </span>
+              <span class="ac-step">03 <i>/</i> audit</span>
+            </div>
+            <h3>Review Agent</h3>
+            <p class="ac-tagline">“Challenges the mark before anyone trusts it.”</p>
+            <p class="ac-desc">Re-checks coverage, grounding, consistency, arithmetic and OCR reliability. It can confirm the draft, send one criterion back to Grading, or stop and ask a person.</p>
+            <ul class="cap-list">
+              <li>Rubric coverage audit</li>
+              <li>Evidence grounding audit</li>
+              <li>Consistency &amp; arithmetic audit</li>
+              <li>OCR reliability gate <code>&lt; 0.80</code></li>
+              <li>Revision or escalation</li>
+            </ul>
+            <div class="ac-flow">
+              <span><small>In</small> draft + regions</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <span><small>Out</small> verdict + audit log</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="loop-note">
+          <span class="loop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>
+          </span>
+          <p><strong>The loop is the point.</strong> When a quote does not support a mark, Review sends that criterion back to Grading for one revision. When the evidence itself is uncertain — say, an OCR region at 0.58 confidence — the network stops and asks a person instead of guessing.</p>
+          <span class="loop-tags"><span>confirm</span><span>revise once</span><span>escalate</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== MANIFEST ============================== -->
+    <section class="section spec-section" id="manifest">
+      <div class="container spec-grid">
+        <div class="spec-copy">
+          <p class="section-kicker section-kicker-light"><span>03</span> The spec</p>
+          <h2>The network is a file, not a black box.</h2>
+          <p class="section-lede">Every agent, capability, hand-off, invariant and disclosure lives in one machine-readable manifest. The runtime reads the same file this page shows you.</p>
+          <ul class="spec-points">
+            <li><code>specVersion 1.0.0</code><span>Versioned network manifest with its own JSON Schema.</span></li>
+            <li><code>3 agents · 5 connections</code><span>OCR → Grading → Review, plus a revision loop and a human gate.</span></li>
+            <li><code>evidenceModel</code><span>Defines what counts as valid proof for a mark: region ID + exact quote.</span></li>
+            <li><code>evaluation.mae = 2.10</code><span>Marked <code>"synthetic": true</code> in the file itself.</span></li>
+          </ul>
+          <div class="spec-actions">
+            <a class="btn btn-paper" href="./agent-network.json" target="_blank" rel="noopener">Open agent-network.json
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="btn btn-ghost-light" href="./agent-network.schema.json" target="_blank" rel="noopener">View JSON Schema</a>
+          </div>
+        </div>
+
+        <div class="code-window" aria-label="agent-network.json preview">
+          <div class="cw-bar">
+            <div class="cw-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="cw-name">agent-network.json</span>
+            <span class="cw-meta" id="manifest-meta">loading…</span>
+            <button class="cw-copy" type="button" id="copy-manifest">Copy</button>
+            <a class="cw-open" href="./agent-network.json" target="_blank" rel="noopener">Raw ↗</a>
+          </div>
+          <pre class="cw-code" id="manifest-code" tabindex="0">Loading manifest…</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SCOPE ============================== -->
+    <section class="section scope-section" id="scope">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker"><span>04</span> Scope &amp; disclosure</p>
+          <h2>What is real here — and what is synthetic.</h2>
+          <p class="section-lede">A grading network is only worth trusting if it is honest about its limits. Here are ours, up front.</p>
+        </div>
+
+        <div class="scope-grid">
+          <article class="scope-card">
+            <span class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 8.5A2.4 2.4 0 0 0 7.1 21h9.8a2.4 2.4 0 0 0 2.1-3.5L14 9V3"/><path d="M7.5 15h9"/></svg>
+            </span>
+            <h3>Synthetic by construction</h3>
+            <p>Maya, Jonah, Ava and their scripts are invented. Every rubric match, confidence value and score was authored for this demo. The <strong>2.10 MAE</strong> comes from a separate 24-script <strong>synthetic</strong> validation set and says nothing about real classroom accuracy.</p>
+          </article>
+          <article class="scope-card">
+            <span class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M8 9.5l2.2 2.2L15 7.5"/></svg>
+            </span>
+            <h3>Runs on your machine</h3>
+            <p>This is a static site: HTML, CSS, one runtime script and one manifest. There is no backend, no account, no upload and no analytics. The page only reads its own files — you can open DevTools and watch it happen.</p>
+          </article>
+          <article class="scope-card">
+            <span class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 11l2 2 4-4.5"/></svg>
+            </span>
+            <h3>People make the final call</h3>
+            <p>Review can revise a draft or escalate it, but it never overrides a person. In the third demo case, the human decision is simulated with two buttons; in a real classroom, a teacher would resolve it with the original script in hand.</p>
+          </article>
+        </div>
+
+        <div class="scope-cta">
+          <div>
+            <p class="mini-label">Take it apart</p>
+            <h3>Read the README, replay the run, or check the schema.</h3>
+          </div>
+          <div class="scope-cta-actions">
+            <a class="btn btn-primary" href="./README.md" target="_blank" rel="noopener">Read the README</a>
+            <a class="btn btn-outline" href="#demo" data-run-demo>Replay the demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="#top" aria-label="批改有据 — back to top">
+          <span class="seal" aria-hidden="true">据</span>
+          <span class="brand-text"><strong>批改有据</strong><small>Evidence-Based Grading</small></span>
+        </a>
+        <p>Built for the Open Agentic Web Challenge.<br>Static by design. Synthetic data only.</p>
+      </div>
+      <div class="footer-col">
+        <p class="mini-label mini-label-light">Explore</p>
+        <a href="#demo">Live demo</a>
+        <a href="#network">How it works</a>
+        <a href="#manifest">Network spec</a>
+        <a href="#scope">Scope &amp; disclosure</a>
+      </div>
+      <div class="footer-col">
+        <p class="mini-label mini-label-light">Files</p>
+        <a href="./index.html">index.html</a>
+        <a href="./runtime.js">runtime.js</a>
+        <a href="./agent-network.json">agent-network.json</a>
+        <a href="./agent-network.schema.json">agent-network.schema.json</a>
+        <a href="./README.md">README.md</a>
+      </div>
+      <div class="footer-col footer-note">
+        <p class="mini-label mini-label-light">Privacy</p>
+        <p>No cookies. No analytics. No uploads. No network requests beyond this site's own static files.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 批改有据 · Evidence-Based Grading Network</span>
+      <span class="mono">v0.1.0 · spec 1.0.0</span>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

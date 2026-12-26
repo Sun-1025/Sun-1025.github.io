@@ -1,0 +1,432 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pigaijuyou.example/schemas/agent-network.schema.json",
+  "title": "Evidence-Based Grading Agent Network",
+  "description": "Schema for a browser-runnable, three-agent grading network manifest.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "specVersion",
+    "id",
+    "name",
+    "version",
+    "runtime",
+    "disclosure",
+    "evaluation",
+    "agents",
+    "connections",
+    "workflow",
+    "evidenceModel",
+    "governance"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "specVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "license": {
+      "type": "string"
+    },
+    "challenge": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "submissionType": {
+          "type": "string"
+        },
+        "homepage": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "category", "submissionType"]
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["kind", "entrypoint", "transport", "requiresBackend", "protocol"],
+      "properties": {
+        "kind": {
+          "const": "browser"
+        },
+        "entrypoint": {
+          "type": "string"
+        },
+        "requiresBackend": {
+          "const": false
+        },
+        "externalRequests": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "protocol": {
+          "type": "object",
+          "required": ["name", "version", "envelope"],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "envelope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 4
+            }
+          }
+        }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "required": ["data", "synthetic", "containsPersonalData", "uploads", "notice"],
+      "properties": {
+        "data": {
+          "const": "synthetic"
+        },
+        "synthetic": {
+          "const": true
+        },
+        "containsPersonalData": {
+          "const": false
+        },
+        "uploads": {
+          "const": false
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": ["mae", "metric", "dataset", "samples", "synthetic", "label", "caveat"],
+      "properties": {
+        "mae": {
+          "type": "number",
+          "minimum": 0
+        },
+        "metric": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sumAbsoluteError": {
+          "type": "number",
+          "minimum": 0
+        },
+        "synthetic": {
+          "const": true
+        },
+        "label": {
+          "type": "string",
+          "pattern": "synthetic"
+        },
+        "caveat": {
+          "type": "string"
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/agent"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": { "id": { "const": "ocr-agent" } },
+            "required": ["id"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "id": { "const": "grading-agent" } },
+            "required": ["id"]
+          }
+        },
+        {
+          "contains": {
+            "properties": { "id": { "const": "review-agent" } },
+            "required": ["id"]
+          }
+        }
+      ]
+    },
+    "connections": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "kind", "trigger", "artifact"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "enum": ["ocr-agent", "grading-agent", "review-agent", "human-reviewer"]
+          },
+          "to": {
+            "enum": ["ocr-agent", "grading-agent", "review-agent", "human-reviewer"]
+          },
+          "kind": {
+            "enum": ["handoff", "revision-loop", "escalation", "human-decision"]
+          },
+          "trigger": {
+            "type": "string"
+          },
+          "artifact": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "maxRounds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "required": ["entry", "steps", "terminalStates"],
+      "properties": {
+        "entry": {
+          "const": "ocr-agent"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["order", "agent", "action"],
+            "properties": {
+              "order": { "type": "integer", "minimum": 1 },
+              "agent": { "type": "string" },
+              "action": { "type": "string" },
+              "emits": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "type": "array", "items": { "type": "string" } }
+                ]
+              }
+            }
+          }
+        },
+        "maxRevisionRounds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "terminalStates": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "invariants": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "evidenceModel": {
+      "type": "object",
+      "required": ["unit", "requiredFields", "rule"],
+      "properties": {
+        "unit": { "const": "criterion" },
+        "requiredFields": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "rule": { "type": "string" }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "required"]
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": ["humanInTheLoop", "dataPolicy", "audit"],
+      "properties": {
+        "humanInTheLoop": {
+          "type": "object",
+          "required": ["requiredWhen", "decider"],
+          "properties": {
+            "requiredWhen": {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 1
+            },
+            "decider": { "type": "string" }
+          }
+        },
+        "dataPolicy": {
+          "type": "object",
+          "required": ["uploads", "telemetry", "personalData"],
+          "properties": {
+            "uploads": { "const": false },
+            "telemetry": { "const": false },
+            "personalData": { "const": false }
+          }
+        },
+        "audit": {
+          "type": "object",
+          "required": ["exportable", "includes"]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "required": ["id", "name", "description", "input", "output"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 3 },
+        "description": { "type": "string", "minLength": 10 },
+        "input": { "type": "string" },
+        "output": { "type": "string" }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "role",
+        "tagline",
+        "description",
+        "capabilities",
+        "inputs",
+        "outputs",
+        "constraints",
+        "consumes",
+        "emits"
+      ],
+      "properties": {
+        "id": {
+          "enum": ["ocr-agent", "grading-agent", "review-agent"]
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "enum": ["perception", "judgement", "audit"]
+        },
+        "tagline": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/capability" }
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "required"],
+            "properties": {
+              "name": { "type": "string" },
+              "required": { "type": "boolean" }
+            }
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "schemaRef": { "type": "string" }
+            }
+          }
+        },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "constraints": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "sla": {
+          "type": "object"
+        },
+        "consumes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "emits": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "handoff": {
+          "type": "object",
+          "required": ["to", "artifact"],
+          "properties": {
+            "to": { "type": "string" },
+            "artifact": { "type": "string" },
+            "conditional": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}
