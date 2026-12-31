@@ -1,0 +1,581 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明衡 · 教师端</title>
+<style>
+:root{--ink:#102a43;--ink2:#243b53;--teal:#0b7285;--teal-d:#095c6b;--bg:#eef2f5;--card:#fff;--line:#d9e2ec;--mut:#47637c;--amber:#b54708;--amber-bg:#fff7e8;--red:#b42318;--ok:#087f5b;--paper:#fffdf7;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+a{color:var(--teal)}button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid #0b7285;outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+/* 侧栏 */
+aside{background:linear-gradient(180deg,#0d2438,#102a43 55%,#0e3a47);color:#eaf2f8;padding:22px 16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px}
+.logo{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.brand h1{margin:0;font-size:22px;letter-spacing:.14em}
+.brand p{margin:2px 0 0;font-size:11.5px;color:#b9cfdf;line-height:1.4}
+nav{display:grid;gap:4px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#d7e6f2;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px}
+nav button:hover{background:rgba(255,255,255,.08)}
+nav button.on{background:#fff;color:var(--ink);font-weight:650}
+nav .bdg{margin-left:auto;background:#f59e0b;color:#3a2403;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;padding:0 6px}
+.side-foot{margin-top:auto;font-size:12.5px;color:#a9c2d6;line-height:1.7;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.side-foot b{color:#fff;font-weight:600}
+/* 主区 */
+main{min-width:0}
+.top{position:sticky;top:0;z-index:20;background:rgba(238,242,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h2{margin:0;font-size:20px}.top .sub{color:var(--mut);font-size:13px}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--ink2)}
+.dot{width:8px;height:8px;border-radius:99px;background:#cbd5e1}.dot.on{background:var(--ok)}.dot.demo{background:#f59e0b}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 28px 64px;display:grid;gap:18px}
+.view{display:none}.view.on{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{margin:0 0 6px;font-size:17px}.mut{color:var(--mut);font-size:13.5px;line-height:1.65}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,textarea{padding:10px 12px;border:1px solid #bcccdc;border-radius:9px;background:#fff;color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:84px;resize:vertical}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:99px;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:7px}@keyframes sp{to{transform:rotate(360deg)}}
+.btn:hover{background:var(--teal-d)}.btn.ghost{background:#eef4f7;color:var(--ink)}.btn.ghost:hover{background:#e2edf3}
+.btn.warn{background:var(--red)}.btn:disabled{opacity:.55;cursor:not-allowed}
+label.f{display:grid;gap:6px;font-size:13.5px;color:var(--ink2);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.kpi .n{font-size:34px;font-weight:750;line-height:1.1}.kpi .t{color:var(--mut);font-size:13.5px;margin-top:4px}
+.kpi.hot{border-color:#f2c078;background:var(--amber-bg)}.kpi.hot .n{color:var(--amber)}
+.hero{background:linear-gradient(120deg,#102a43,#0e4a5a);color:#fff;border-radius:18px;padding:26px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero h3{margin:0;font-size:24px;line-height:1.35}.hero p{margin:8px 0 0;color:#c8dde9;max-width:640px}
+.hero .btn{background:#fff;color:var(--ink)}.hero .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;background:#e6f4f1;color:var(--ok);font-weight:600}
+.tag.review{background:#ffeeda;color:var(--amber)}.tag.grey{background:#eef2f5;color:var(--mut)}
+ul.clean{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li.item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff}
+li.item.sel{border-color:var(--teal);box-shadow:0 0 0 2px #bfe6ee}
+.empty{border:1.5px dashed #bcccdc;border-radius:12px;padding:26px;text-align:center;color:var(--mut);background:#fbfcfd}
+.empty b{color:var(--ink2);display:block;font-size:16px;margin-bottom:6px}
+#msg{color:var(--red);min-height:20px;white-space:pre-wrap;margin:0}
+/* 复核三栏 */
+.focus{display:grid;grid-template-columns:300px 1fr 320px;gap:16px;align-items:start}
+.focus>.card{position:sticky;top:92px;max-height:calc(100vh - 112px);overflow:auto}
+.rubrow{display:grid;grid-template-columns:1fr 96px 1.4fr 44px;gap:10px;align-items:end;margin-top:10px}
+.drop{border:1.5px dashed #8fb3c7;border-radius:12px;padding:18px;text-align:center;color:var(--mut);background:#f7fbfd;cursor:pointer}
+.drop.over{border-color:var(--teal);background:#e6f4f1;color:var(--ink)}
+.ev.fail{border-color:#f0b8b2;background:#fff8f7}.ev .edited{color:var(--amber);font-weight:700;font-size:12.5px}
+.toast button{background:#fff;color:var(--ink);border:0;border-radius:8px;padding:7px 12px;margin-left:12px;font-weight:700;cursor:pointer;min-height:36px}
+.qitem{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid #f2c078;border-radius:12px;padding:14px;cursor:pointer;display:grid;gap:5px}
+.qitem.on{border-color:var(--teal);border-left-color:var(--teal);box-shadow:0 0 0 2px #bfe6ee}
+.qitem .who{font-weight:700}.qitem .why{color:var(--amber);font-size:13px}
+.paper{background:var(--paper);border:1px solid #eadfc6;border-radius:12px;padding:20px;font-family:"Songti SC","SimSun",serif;font-size:16px;line-height:1.9;white-space:pre-wrap}
+.ev{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;background:#fff}
+.ev .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ev blockquote{margin:0;padding:10px 14px;border-left:3px solid var(--teal);background:#f2f8f9;border-radius:0 8px 8px 0;color:var(--ink2)}
+.ev .miss{border-left-color:#f2c078;background:var(--amber-bg)}
+.score{font-size:44px;font-weight:800;line-height:1}.score small{font-size:15px;color:var(--mut);font-weight:500}
+.bar{height:8px;background:#e6edf2;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar.low i{background:#f59e0b}
+kbd{background:#102a43;color:#fff;border-radius:5px;padding:1px 7px;font-size:12.5px;font-family:inherit}
+.keys{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.toast{position:fixed;right:22px;bottom:22px;pointer-events:auto;background:var(--ink);color:#fff;padding:13px 18px;border-radius:12px;box-shadow:0 12px 32px rgba(16,42,67,.28);opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s;z-index:60;max-width:min(420px,90vw)}
+.toast.on{opacity:1;transform:none;pointer-events:auto}
+dialog{border:0;border-radius:16px;padding:26px;max-width:min(520px,92vw);width:520px}
+dialog::backdrop{background:rgba(16,42,67,.45)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--mut);font-weight:600}
+@media(max-width:1080px){.focus{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:16px}
+ nav{grid-template-columns:repeat(3,1fr)}nav button{justify-content:center;padding:10px 4px;font-size:14px}nav .bdg{margin:0}
+ .side-foot{display:none}.wrap{padding:18px 14px 48px}.top{padding:12px 14px}.kpis{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:22px}.card{padding:18px}}
+mark{background:#fff1b8;border-bottom:2px solid #f59e0b;border-radius:3px;padding:0 2px;cursor:pointer}
+mark sup{font-size:11px;color:var(--amber);font-weight:800}mark:focus-visible{outline:3px solid #0b7285}
+.ev.flash{box-shadow:0 0 0 3px #7fd1e0}
+.progress{font-weight:650}
+.stickybar{display:none}
+@media(max-width:820px){.toast{bottom:86px;right:14px;left:14px}body[data-view=review]{padding-bottom:96px}.focus>.card{position:static;max-height:none;overflow:visible}.rubrow{grid-template-columns:1fr 80px}.rubrow .kw{grid-column:1/-1}.keys{display:none}.top .btn.ghost:first-of-type{display:none}
+ .stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:12px;align-items:center}
+ .stickybar .btn{flex:1;padding:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="app">
+<aside>
+ <div class="brand">
+  <div class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 48 48"><path d="M24 6v26M10 14h28" stroke="#102a43" stroke-width="3.4" stroke-linecap="round"/><path d="M10 14 4 26h12zM38 14l-6 12h12z" fill="none" stroke="#0b7285" stroke-width="3" stroke-linejoin="round"/><path d="M15 40h18" stroke="#102a43" stroke-width="3.4" stroke-linecap="round"/></svg></div>
+  <div><h1>明衡</h1><p>专为老师设计，减轻批改压力</p></div>
+ </div>
+ <nav id="nav" aria-label="主导航">
+  <button data-v="home" class="on">工作台</button>
+  <button data-v="review">待复核<span class="bdg" id="bdgReview" style="display:none"></span></button>
+  <button data-v="classes">班级学生</button>
+  <button data-v="rubric">标准与批次</button>
+  <button data-v="upload">上传判分</button>
+  <button data-v="stats">学情与审计</button>
+ </nav>
+ <div class="side-foot"><b>批改有据，教师终审</b><br>系统只给建议分。证据不足或把握不够的作业，会排进待复核，不会悄悄定分。</div>
+</aside>
+<main id="main">
+ <div class="top"><div><h2 id="viewTitle">工作台</h2><div class="sub" id="viewSub">先看待复核，再处理新批次</div></div>
+ <div class="sp"></div>
+ <span class="pill"><span class="dot" id="syncDot"></span><span id="sync">正在连接后端…</span></span>
+ <button class="btn ghost" onclick="showKeys()">快捷键 <kbd>?</kbd></button>
+ <button class="btn ghost" id="logoutBtn" onclick="logout()">退出登录</button></div>
+
+ <div class="wrap">
+ <p id="msg" role="alert"></p>
+
+ <!-- 工作台 -->
+ <section class="view on" id="v-home">
+  <div class="hero"><div style="flex:1;min-width:260px">
+   <h3 id="heroTitle">每一分，都查得到来历。</h3>
+   <p id="heroText">建议分逐点附证据；查不到证据的，转老师复核。终审永远在老师手里。</p></div>
+   <div class="row"><button class="btn" onclick="go('review')">处理待复核</button>
+   <button class="btn ghost" onclick="go('upload')">上传新作业</button></div></div>
+
+  <div class="card" id="authCard"><div class="row" id="authStatus" style="display:none"><b id="authWho">已登录</b><span class="mut">网页、小程序、桌面同一账号</span><span style="flex:1"></span><button class="btn ghost" id="bindBtn" onclick="bindCode(this)">生成小程序绑定码</button><span class="mut" id="bindCodeShow"></span><button class="btn ghost" onclick="toggleAuth()">切换账号</button></div><div id="authForm"><h3>教师登录</h3>
+   <p class="mut">网页、小程序、桌面看到同一份数据。没有账号可直接注册；小程序用绑定码与本账号合并。</p>
+   <div class="row" style="margin-top:12px">
+    <label class="f">邮箱<input id="email" type="email" autocomplete="email" placeholder="teacher@school.edu.cn"></label>
+    <label class="f">后端地址（网页留空，桌面填）<input id="apiBase" placeholder="留空=同源" onchange="localStorage.setItem('mingheng-api',this.value.trim());location.reload()"></label><label class="f">密码<input id="pw" type="password" autocomplete="current-password" placeholder="至少 8 位"></label>
+    <label class="f">姓名（注册时填）<input id="name" autocomplete="name" placeholder="张老师"></label>
+   </div>
+   <div class="row" style="margin-top:14px"><button class="btn" onclick="login(this)">登录</button>
+   <button class="btn ghost" onclick="register(this)">注册并登录</button>
+   <button class="btn ghost" onclick="demoMode()">先看合成演示</button></div>
+   </div></div>
+
+  <div class="kpis">
+   <div class="kpi hot" role="button" tabindex="0" onkeydown="if(event.key==='Enter')go('review')" onclick="go('review')" style="cursor:pointer" title="去待复核定分"><div class="n" id="nReview">–</div><div class="t" id="nReviewT">待复核 · 需要老师定分</div></div>
+   <div class="kpi"><div class="n" id="nBatch">–</div><div class="t">批改批次</div></div>
+   <div class="kpi"><div class="n" id="nClass">–</div><div class="t">班级</div></div>
+   <div class="kpi"><div class="n" id="avg">–</div><div class="t">已终审平均分（含历史） <span id="avgN"></span></div></div>
+  </div>
+
+  <div class="card"><h3>接下来处理什么</h3><p class="mut">按这个顺序走，一批作业从导入到导出不用跳页找功能。</p>
+   <ol class="mut" style="margin:12px 0 0;padding-left:22px;line-height:2">
+    <li><a href="#" onclick="go('classes');return false">建班级、导入学生</a></li>
+    <li><a href="#" onclick="go('rubric');return false">定评分标准、建批次</a></li>
+    <li><a href="#" onclick="go('upload');return false">上传作业、看建议分与证据</a></li>
+    <li><a href="#" onclick="go('review');return false">复核低置信作业、教师终审</a></li>
+    <li><a href="#" onclick="go('stats');return false">导出成绩、校验审计留痕</a></li></ol></div>
+ </section>
+
+ <!-- 待复核 -->
+ <section class="view" id="v-review">
+  <div class="row progress" id="rvProgress" aria-live="polite">待复核 – 份</div><div class="keys"><span><kbd>J</kbd> 下一份</span><span><kbd>K</kbd> 上一份</span><span><kbd>G</kbd> 跳到终审分</span><span><kbd>Enter</kbd> 确认终审</span><span><kbd>Ctrl+Enter</kbd> 理由框提交</span><span><kbd>1–4</kbd> 跳评分点</span><span>改分必须写理由，会记入审计</span></div>
+  <div class="focus">
+   <div class="card" style="padding:16px"><h3>待复核队列</h3>
+    <p class="mut">这些作业证据不足或识别把握不够，所以没有自动定分。</p>
+    <div id="queue" style="display:grid;gap:10px;margin-top:14px"></div></div>
+   <div style="display:grid;gap:16px">
+    <div class="card"><h3 id="rvWho">还没有选中作业</h3><p class="mut" id="rvWhy">从左侧队列选一份，这里会显示原文与逐点证据。</p>
+     <p class="mut" style="margin-top:10px">OCR擅长印刷体与清晰手写；潦草手写、公式、图表、涂改读不准。置信度是引擎自评，不等于读对率；低于80转复核，终审以原卷为准。</p><div id="rvOrig" style="margin-top:12px"></div><div class="paper" id="rvPaper" style="margin-top:14px">（选中后显示学生原文）</div></div>
+    <div id="rvEvidence" style="display:grid;gap:12px"></div>
+   </div>
+   <div class="card"><h3>教师终审</h3>
+    <p class="mut">建议分只是草稿。你确认后，才是终审分。</p>
+    <div style="margin:16px 0"><div class="mut" id="rvScoreLabel">系统建议分</div>
+     <div class="score"><span id="rvScore">–</span><small> / 100</small></div>
+     <div class="bar" id="rvBar" role="progressbar" aria-label="系统建议分" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="margin-top:10px"><i style="width:0%"></i></div>
+     <p class="mut" id="rvConf" style="margin-top:8px">置信度：–</p></div>
+    <label class="f">终审分<input id="finalScore" oninput="finalTouched=true;syncFinal(this.value);queueDraft()" type="number" min="0" max="100" step="0.5" placeholder="核对证据后填写终审分"></label>
+    <label class="f" style="margin-top:12px">改分理由（与建议分不同时必填）
+     <textarea id="finalReason" oninput="queueDraft()" placeholder="如：结论段有误差分析，证据在原文第 3 段，补回 6 分"></textarea></label>
+    <label class="f" style="margin-top:12px">给学生的寄语（可选）
+     <textarea id="finalComment" oninput="queueDraft()" placeholder="如：数据通路写得清楚，结论再补一句误差来源就完整了"></textarea></label>
+    <button class="btn" id="finalBtn" style="width:100%;margin-top:16px;padding:13px" onclick="finalizeCurrent()">确认终审，进入下一份</button>
+    <button class="btn ghost" id="undoBtn" style="width:100%;margin-top:10px;display:none" onclick="undoDone()">撤销上一份终审</button>
+    <p class="mut" style="margin-top:10px">确认后自动跳到下一份。终审后如需更正，用下方「撤销上一份终审」回到队列改分并写理由，历史保留在审计。</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- 班级 -->
+ <section class="view" id="v-classes">
+  <div class="card"><h3>班级</h3><p class="mut">先建班级，再批量导入学生。学号加姓名，一行一个。</p>
+   <div class="row" style="margin-top:14px">
+    <label class="f">班级名<input id="clsName" placeholder="如 物联网 1 班"></label>
+    <label class="f">课程<input id="clsCourse" placeholder="如 计算机组成原理"></label>
+    <button class="btn" onclick="addClass(this)">建班级</button>
+    <label class="f">当前班级<select id="classSel" onchange="loadStudents()"></select></label></div></div>
+  <div class="card"><h3>导入学生</h3>
+   <textarea id="students" placeholder="20240101,学生甲（示例）&#10;20240102,学生乙（示例）"></textarea>
+   <div class="row" style="margin-top:12px"><button class="btn" onclick="importStudents(this)">导入学生</button>
+   <span class="mut" id="stuMsg"></span></div>
+   <div id="stuList" style="margin-top:16px"></div></div>
+ </section>
+
+ <!-- 标准批次 -->
+ <section class="view" id="v-rubric">
+  <div class="card"><h3>评分标准</h3>
+   <p class="mut">逐点填标题、分值与关键词，合计须为 100 分。判分时会逐点引用原文证据，找不到证据的点会转复核。</p>
+   <div class="row" style="margin:14px 0"><label class="f">标准名<input id="rubTitle" oninput="window._rubDirty=true" placeholder="如 实验1 运算器组成"></label>
+   <button class="btn" id="rubSave" onclick="addRubric()">保存评分标准</button>
+   <label class="f">已有标准<select id="rubSel" onchange="loadRubric()"></select></label></div>
+   <div id="rubRows" oninput="window._rubDirty=true"></div>
+   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addRubRow()">+ 加评分点</button>
+   <b id="rubTotal" aria-live="polite"></b><span class="mut" id="rubHint"></span></div>
+   <details style="margin-top:14px"><summary class="mut">粘贴导入（高级）：每行 标题|分值|关键词</summary>
+   <textarea id="rubItems" style="margin-top:10px">原理|40|运算器,微程序
+过程|30|数据通路,控制信号
+结论|30|结论,误差</textarea>
+   <button class="btn ghost" style="margin-top:10px" onclick="importRubricText()">导入到上方表单</button></details></div>
+  <div class="card"><h3>批改批次</h3><p class="mut">一个批次对应一次作业。建好后去「上传判分」往里放作业。</p>
+   <div class="row" style="margin-top:14px"><label class="f">批次名<input id="batchTitle" placeholder="如 实验1报告"></label>
+   <button class="btn" onclick="addBatch(this)">建批次</button>
+   <label class="f">当前批次<select id="batchSel" onchange="loadSubs()"></select></label></div></div>
+ </section>
+
+ <!-- 上传 -->
+ <section class="view" id="v-upload">
+  <div class="card"><h3>上传作业</h3>
+   <p class="mut">选图片可点「OCR识别图片」自动填识别文本与置信度；也可粘贴文本。未识别/未粘贴不会出建议分。OCR擅长印刷体与清晰手写；潦草手写、公式、图表、涂改读不准。置信度是引擎自评，不等于读对率；低于80转复核，终审以原卷为准。逐行低置信会标黄，须对原卷核对。</p><div id="ocrLines" style="display:grid;gap:6px;margin-top:10px"></div>
+   <div class="row" style="margin:14px 0">
+    <label class="f">学生<select id="stuSel"></select></label>
+    <label class="f">作业文件<input type="file" id="file" accept=".docx,.pdf,.png,.jpg,.jpeg,.webp,.txt,.md" onchange="filePreview()"></label>
+    <label class="f">识别置信度（OCR自动填，留空转复核）<input id="ocrConf" type="number" readonly placeholder="待识别" min="0" max="100" style="width:130px"></label></div>
+   <div class="drop" id="drop" tabindex="0" role="button" aria-label="拖拽作业文件到这里，或按回车选择文件">把作业文件拖到这里，或点这里选文件<span id="fileInfo" style="display:block;margin-top:6px"></span></div>
+   <label class="f" style="margin-top:14px">识别文本 / 报告文本
+    <textarea id="ocrText" placeholder="把本地识别出的文本粘贴到这里。例：运算器微程序实验，数据通路与控制信号正确，结论完整，误差分析……"></textarea></label>
+   <div class="row" style="margin-top:14px"><label class="f">客观题标准答案（逗号分隔，逐空判分）<input id="objExpected" placeholder="如 FFH,0,0,ABH,0,0,00H,1,FFH,0" style="min-width:280px"></label><label class="f">每空分（逗号分隔，留空按等分凑100；题面每空3分就填3,3,…）<input id="objPoints" placeholder="如 3,3,3,3,3,3,3,3,3,3" style="min-width:200px"></label><label class="f">落库到提交ID（可选，填了存为建议分并记审计）<input id="objSubId" type="number" placeholder="提交列表里的ID" style="width:130px"></label><button class="btn ghost" onclick="objectiveGrade(this)">逐空判分</button><button class="btn ghost" onclick="ocrImage(this)">OCR识别图片</button><button class="btn" onclick="uploadSub(this)">上传并建提交</button>
+   <button class="btn ghost" onclick="loadSubs()">刷新提交列表</button>
+   <button class="btn ghost" onclick="exportCsv(this)">导出成绩 CSV（仅终审分）</button></div></div>
+  <div class="card"><h3>本批次提交</h3><p class="mut">点「看证据」逐点核对建议分来历；低置信的请去待复核终审。</p>
+   <ul class="clean" id="subs" style="margin-top:14px"></ul>
+   <div id="evidence" style="display:grid;gap:12px;margin-top:16px"></div></div>
+ </section>
+
+ <!-- 学情审计 -->
+ <section class="view" id="v-stats">
+  <div class="kpis">
+   <div class="kpi"><div class="n" id="stAvg">–</div><div class="t">已终审平均分 <span id="stAvgN"></span></div></div>
+   <div class="kpi hot"><div class="n" id="stReview">–</div><div class="t">仍待复核</div></div>
+   <div class="kpi"><div class="n" id="stBatch">–</div><div class="t">批改批次</div></div>
+   <div class="kpi"><div class="n" id="stClass">–</div><div class="t">班级</div></div></div>
+  <div class="card"><h3>审计留痕</h3>
+   <p class="mut">每次建批次、判分、终审、改分都记一条，哈希链相连。校验通过说明链内记录自洽，未发现断链。</p>
+   <div class="row" style="margin:14px 0"><button class="btn ghost" onclick="exportCsv(this)">导出成绩 CSV（仅终审分）</button><button class="btn ghost" onclick="verifyAudit(this)">校验审计哈希链</button>
+   <span class="mut" id="auditMsg"></span></div>
+   <div id="audit"></div></div>
+ </section>
+ </div>
+</main></div>
+
+<dialog id="keysDlg"><h3 style="margin-top:0">快捷键</h3>
+<table><tr><td><kbd>J</kbd> / <kbd>K</kbd></td><td>下一份 / 上一份待复核</td></tr>
+<tr><td><kbd>G</kbd></td><td>跳到终审分输入框</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>在终审分框里确认终审</td></tr>
+<tr><td><kbd>?</kbd></td><td>打开这张表</td></tr>
+<tr><td><kbd>Ctrl+Enter</kbd></td><td>在理由/寄语框里确认终审</td></tr><tr><td><kbd>1–4</kbd></td><td>跳到对应评分点改分</td></tr><tr><td><kbd>Esc</kbd></td><td>关闭弹窗</td></tr></table>
+<p class="mut">在输入框里打字时，字母快捷键不会触发。</p>
+<button class="btn" onclick="document.getElementById('keysDlg').close()">知道了</button></dialog>
+<div class="stickybar" id="stickyBar"><span id="stickyWho"></span><span>建议分 <b id="stickyScore">–</b></span><input id="stickyFinal" onkeydown="if(event.key==='Enter')finalizeCurrent()" type="number" min="0" max="100" step="0.5" placeholder="终审分" aria-label="终审分" style="width:92px" oninput="finalTouched=true;syncFinal(this.value);queueDraft()"><button class="btn" onclick="finalizeCurrent()">确认终审</button></div><div class="toast" id="toast" role="status"><span id="toastText"></span><button id="toastUndo" style="display:none" onclick="undoDone()">撤销</button></div>
+
+<script>
+const OCR_THRESHOLD=80; /* 三端统一阈值 */
+const API=(localStorage.getItem('mingheng-api')||'').replace(/\/$/,''); /* 网页同源为空；桌面 Tauri 首次在登录页填后端地址存 mingheng-api */
+let token=localStorage.getItem('token')||'', demo=false, queue=[], cur=0, subsCache=[], pendingCount=0, accountKey=localStorage.getItem('mingheng-account')||'anon';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TITLES={home:['工作台','先看待复核，再处理新批次'],review:['待复核','证据不足的作业在这里定分'],classes:['班级学生','建班级，批量导入学生'],rubric:['标准与批次','评分点逐点举证，批次对应一次作业'],upload:['上传判分','Word / PDF / 图片，低置信自动转复核'],stats:['学情与审计','导出成绩，校验留痕完整']};
+function go(v,focus){if(!demo&&!token&&v!=='home'){toast('先登录，再处理作业');v='home'}document.body.dataset.view=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('viewTitle').textContent=TITLES[v][0];$('viewSub').textContent=TITLES[v][1];
+ if(location.hash!=='#'+v)location.hash=v;window.scrollTo({top:0});
+ $('stickyBar').style.display=(v==='review'&&innerWidth<=820)?'flex':'none';
+ if(focus){$('viewTitle').setAttribute('tabindex','-1');$('viewTitle').focus({preventScroll:true})}}
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(TITLES[v]&&!document.getElementById('v-'+v).classList.contains('on'))go(v)});
+addEventListener('resize',()=>{const v=document.querySelector('.view.on');$('stickyBar').style.display=(v&&v.id==='v-review'&&innerWidth<=820)?'flex':'none'})
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v,true));
+let toastTimer=null;
+function toast(t,undo){const e=$('toast');$('toastText').textContent=t;$('toastUndo').style.display=undo?'inline-block':'none';
+ e.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('on'),undo?8000:3400)}
+function fail(e){$('msg').textContent=e.message||String(e);toast(e.message||String(e))}
+async function busy(btn,label,fn){if(!btn||btn.disabled)return;const old=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spin"></span>'+label;
+ try{return await fn()}finally{btn.disabled=false;btn.innerHTML=old}}
+let finalTouched=false;
+function syncFinal(v){$('finalScore').value=v;const sf=$('stickyFinal');if(sf&&sf.value!==v)sf.value=v}
+function showKeys(){$('keysDlg').showModal()}
+function clearSession(){const _k=accountKey;token='';localStorage.removeItem('token');queue=[];subsCache=[];drafts={};accountKey='anon';localStorage.removeItem('mingheng-account');formOwnerId=null;doneCount=0;doneScores=[];lastDone=null;rubricsCache=[];pendingCount=0;
+ ['nReview','nBatch','nClass','avg','avgN','stReview','stAvg','stAvgN','stBatch','stClass','nReviewT','stickyWho','stickyScore','auditMsg'].forEach(id=>{const e=$(id);if(e)e.textContent='–'});
+ ['queue','audit','subs','stuList','rvEvidence','rubRows','evidence'].forEach(id=>{const e=$(id);if(e)e.innerHTML=''});
+ ['finalScore','finalReason','finalComment','stickyFinal','pw','stuText','ocrText','rubTitle'].forEach(id=>{const e=$(id);if(e)e.value=''});
+ document.querySelectorAll('select').forEach(e=>{e.innerHTML=''});document.querySelectorAll('input,textarea').forEach(e=>{if(e.id!=='apiBase')e.value=''});localStorage.removeItem('mingheng-drafts-'+_k);
+ const b=$('bindCodeShow');if(b)b.textContent='';const bd=$('bdgReview');if(bd){bd.textContent='';bd.style.display='none'}
+ renderQueue();toggleAuth();go('home')}
+async function req(p,m='GET',d){const r=await fetch(API+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:d?JSON.stringify(d):undefined});
+ const t=await r.text();let j;try{j=JSON.parse(t)}catch{j={error:t}} if(!r.ok){const e=new Error(j.error||('请求失败（'+r.status+'）'));e.status=r.status;
+ if(r.status===401&&token){clearSession();toast('登录已过期，请重新登录')}throw e}return j}
+function setSync(mode,text){$('sync').textContent=text;$('syncDot').className='dot '+(mode==='ok'?'on':mode==='demo'?'demo':'')}
+
+/* 合成演示：无后端时也能完整看流程，明确标注 */
+const DEMO={classes:[{id:1,name:'计科 202401',course:'计算机组成原理'}],batches:[{id:1,title:'实验1 运算器组成',status:'批改中'}],
+ rubrics:[{id:1,title:'实验1 运算器组成'}],avg:81.4,finalCount:12,
+ queue:[
+  {id:101,student_name:'学生 A（合成）',ocr_conf:62,score:92,why:'识别置信度低（62），分数再高也不能自动定分',
+   text:'运算器由 ALU 与寄存器组构成，微程序控制数据通路。控制信号时序正确，实验结果与预期一致。结论：微程序模式下运算器工作正常。',
+   evidence:[{title:'原理',points:40,got:38,quote:'运算器由 ALU 与寄存器组构成，微程序控制数据通路。'},{title:'过程',points:30,got:28,quote:'控制信号时序正确，实验结果与预期一致。'},{title:'结论',points:30,got:26,quote:'结论：微程序模式下运算器工作正常。',miss:'没有误差分析，扣 4 分'}]},
+  {id:102,student_name:'学生 B（合成）',ocr_conf:88,score:57,why:'结论评分点找不到原文证据',
+   text:'本次实验完成了运算器连接，微程序写入后观察到输出变化。数据通路基本通畅。',
+   evidence:[{title:'原理',points:40,got:30,quote:'本次实验完成了运算器连接，微程序写入后观察到输出变化。'},{title:'过程',points:30,got:27,quote:'数据通路基本通畅。'},{title:'结论',points:30,got:0,miss:'原文没有结论与误差分析，该点暂记 0，等老师确认'}]},
+  {id:103,student_name:'学生 C（合成）',ocr_conf:71,score:74,why:'证据引用校验未通过，需老师核对原文',
+   text:'微程序控制运算器完成加法运算，控制信号与数据通路对应。结论完整，误差来自读数时机。',
+   evidence:[{title:'原理',points:40,got:34,quote:'微程序控制运算器完成加法运算'},{title:'过程',points:30,got:22,quote:'控制信号与数据通路对应。'},{title:'结论',points:30,got:18,quote:'结论完整，误差主要来自读数时机与接触电阻。',miss:'误差只提一句，未展开'}]},
+  {id:104,student_name:'学生 D（合成）',ocr_conf:91,score:85,why:'建议分待老师确认终审（自动判分不终审）',
+   text:'运算器微程序实验完成，数据通路正确。控制信号时序无误。结论完整，误差已分析。',
+   evidence:[{title:'原理',points:40,got:36,quote:'运算器微程序实验完成，数据通路正确。'},{title:'过程',points:30,got:27,quote:'控制信号时序无误。'},{title:'结论',points:30,got:22,quote:'结论完整，误差已分析。',miss:'误差分析较简略'}]}],
+ subs:[{id:101,student_name:'学生 A（合成）',status:'review',score:92,ocr_conf:62},{id:104,student_name:'学生 D（合成）',status:'review',score:85,ocr_conf:91},{id:102,student_name:'学生 B（合成）',status:'review',score:57,ocr_conf:88},{id:103,student_name:'学生 C（合成）',status:'review',score:74,ocr_conf:71}],
+ extra:{},
+ audit:[{seq:7,action:'grade',entity:'submissions',entity_id:101,detail:JSON.stringify({score:92,reason:'建议分待终审'}),hash:'a1b2c3d4e5'},{seq:6,action:'create',entity:'submissions',entity_id:101,detail:'{}',hash:'f6e5d4c3b2'},{seq:5,action:'create',entity:'batches',entity_id:1,detail:'{}',hash:'0123456789'}]};
+function demoMode(){demo=true;doneCount=0;doneScores=[];loadDrafts();setSync('demo','合成演示数据 · 未读取真实数据');
+ collapseAuth('演示账号（合成）');$('bindBtn').style.display='none';$('logoutBtn').style.display='';$('logoutBtn').textContent='登录';
+ render({classes:DEMO.classes,batches:DEMO.batches,rubrics:DEMO.rubrics,review:DEMO.queue,avg:DEMO.avg,finalCount:DEMO.finalCount,audit:DEMO.audit});
+ subsCache=DEMO.subs;renderSubs();loadStudents();initRubric();}
+async function register(btn){await busy(btn,'注册中…',async()=>{try{const j=await req('/api/auth/register','POST',{email:$('email').value,password:$('pw').value,name:$('name').value});
+ token=j.token;localStorage.setItem('token',token);demo=false;accountKey=$('email').value.trim().toLowerCase();localStorage.setItem('mingheng-account',accountKey);loadDrafts();toast('注册成功，已登录');await refresh()}catch(e){fail(e)}})}
+async function login(btn){await busy(btn,'登录中…',async()=>{try{const j=await req('/api/auth/login','POST',{email:$('email').value,password:$('pw').value});
+ token=j.token;localStorage.setItem('token',token);demo=false;accountKey=$('email').value.trim().toLowerCase();localStorage.setItem('mingheng-account',accountKey);loadDrafts();toast('已登录');await refresh()}catch(e){fail(new Error(e.status===401?'邮箱或密码不对，请重试；没有账号点「注册并登录」':e.status===429?'登录太频繁，稍后再试':e.status===400?'邮箱必填，密码至少 8 位':'网络未连接，检查后端后再试'))}})}
+async function bindCode(btn){if(demo)return toast('演示模式不能绑定。登录真实账号后生成绑定码');
+ await busy(btn,'生成中…',async()=>{try{const j=await req('/api/auth/bind-code','POST',{});
+  $('bindCodeShow').textContent='绑定码 '+j.code+'（10分钟内在小程序工作台输入）';toast('绑定码已生成，见账号行')}catch(e){fail(e)}})}
+async function logout(){if(demo){location.href=location.pathname+'#home';location.reload();return}try{if(token)await req('/api/auth/logout','POST',{})}catch{} token='';localStorage.removeItem('token');location.reload()}
+
+let rubricsCache=[];
+function keepSel(id,html){const el=$(id),v=el.value;el.innerHTML=html;if([...el.options].some(o=>o.value===v))el.value=v}
+function render(d){const _prevId=queue[cur]&&queue[cur].id;queue=d.review||[];const _ni=queue.findIndex(x=>x.id===_prevId);if(_ni>=0)cur=_ni;pendingCount=d.pending||0;rubricsCache=d.rubrics||[];
+ $('nReview').textContent=queue.length+(pendingCount?' / '+pendingCount:'');$('nReviewT').textContent=pendingCount?('待复核 / 待判分（待判分去上传页生成）'):'待复核 · 需要老师定分';$('bdgReview').textContent=queue.length+pendingCount;$('bdgReview').style.display=(queue.length+pendingCount)?'grid':'none';
+ $('nBatch').textContent=d.batches.length;$('nClass').textContent=d.classes.length;
+ $('avg').textContent=d.avg==null?'–':Number(d.avg).toFixed(1);
+ $('avgN').textContent=d.finalCount!=null?('（已终审 '+d.finalCount+' 份）'):'';
+ $('stAvg').textContent=$('avg').textContent;$('stAvgN').textContent=$('avgN').textContent;$('stReview').textContent=queue.length;
+ $('stBatch').textContent=d.batches.length;$('stClass').textContent=d.classes.length;
+ keepSel('classSel',d.classes.map(x=>`<option value="${x.id}">${esc(x.name)}（${esc(x.course||'')}）</option>`).join('')||'<option value="">先建班级</option>');
+ keepSel('rubSel',d.rubrics.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')||'<option value="">先建评分标准</option>');
+ keepSel('batchSel',d.batches.map(x=>`<option value="${x.id}">${esc(x.title)} · ${esc(x.status)}</option>`).join('')||'<option value="">先建批次</option>');
+ $('audit').innerHTML=d.audit.length?'<table><tr><th>#</th><th>动作</th><th>对象</th><th>分数/理由</th><th>哈希</th></tr>'+
+  d.audit.slice(0,10).map(x=>{let det='';try{const o=JSON.parse(x.detail||'{}');det=[o.score!=null?'分 '+o.score:'',o.reason||''].filter(Boolean).join(' · ')}catch{}return `<tr><td>${x.seq}</td><td>${esc({create:'新建',update:'更新',grade:'判分/终审','grade.undo':'撤销终审',upload:'上传',export:'导出',logout:'退出','wx-login':'微信登录','wx-register':'微信注册','wx-bind':'绑定微信'}[x.action]||x.action)}</td><td>${esc({submissions:'提交',batches:'批次',classes:'班级',rubrics:'评分标准',files:'文件',users:'账号'}[x.entity]||x.entity)} #${x.entity_id}</td><td class="mut">${esc(det)}</td><td class="mut">${esc((x.hash||'').slice(0,10))}…</td></tr>`}).join('')+'</table>'
+  :'<div class="empty"><b>还没有留痕</b>建批次、判分、终审之后，记录会出现在这里。</div>';
+ renderQueue()}
+let doneCount=0,doneScores=[],drafts={};function draftKey(){return 'mingheng-drafts-'+(demo?'demo':accountKey)}
+function loadDrafts(){try{drafts=JSON.parse(localStorage.getItem(draftKey())||'{}')}catch{drafts={}}}
+function persistDrafts(){try{localStorage.setItem(draftKey(),JSON.stringify(drafts))}catch{}}
+let suppressDraft=false;
+function collapseAuth(who){$('authForm').style.display='none';$('authStatus').style.display='flex';$('authWho').textContent=who}
+function toggleAuth(){if(demo){location.href=location.pathname+'#home';location.reload();return}$('authForm').style.display='block';$('authStatus').style.display='none'}
+let _origUrl=null;
+async function loadOriginal(x){const box=$('rvOrig');if(_origUrl){URL.revokeObjectURL(_origUrl);_origUrl=null}
+ if(demo||!x.file_id){box.innerHTML=x.file_id?'':'<p class=\"mut\">这份提交没有原卷文件，只能看识别文本；建议上传时带原图。</p>';return}
+ box.innerHTML='<p class=\"mut\">原卷加载中…</p>';
+ try{const r=await fetch(API+'/api/files/'+x.file_id+'/download',{headers:{Authorization:'Bearer '+token}});
+  if(!r.ok)throw new Error('原卷加载失败（'+r.status+'）');
+  _origUrl=URL.createObjectURL(await r.blob());const ext=(x.file_ext||'').toLowerCase();
+  if(['.png','.jpg','.jpeg','.webp','.gif'].includes(ext))box.innerHTML='<img alt=\"学生原卷\" src=\"'+_origUrl+'\" style=\"max-width:100%;border:1px solid var(--line);border-radius:10px\">';
+  else if(ext==='.pdf')box.innerHTML='<iframe title=\"学生原卷PDF\" src=\"'+_origUrl+'\" style=\"width:100%;height:520px;border:1px solid var(--line);border-radius:10px\"></iframe>';
+  else box.innerHTML='<a class=\"btn ghost\" href=\"'+_origUrl+'\" download=\"'+esc(x.file_name||'原卷')+'\">下载原卷文件核对</a>'}
+ catch(e){box.innerHTML='<p class=\"mut\">原卷加载失败：'+esc(e.message)+'，请核对识别文本或重新上传。</p>'}}
+function paperHtml(x){let t=esc(x.text||x.ocr_text||'（原文在作业文件里）');
+ (x.evidence||[]).forEach((e,i)=>{if(e.quote&&t.includes(esc(e.quote)))t=t.replace(esc(e.quote),
+  `<mark id="evm-${i}" tabindex="0" role="button" aria-label="证据 ${i+1}：${esc(e.title)}，激活查看评分卡" onclick="flashEv(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flashEv(${i})}">${esc(e.quote)}<sup>${i+1}</sup></mark>`)});
+ return t}
+function flashEv(i){const e=document.getElementById('evc-'+i);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1200)}}
+function locateEv(i){if(i<0)return;const m=document.getElementById('evm-'+i);if(m){m.scrollIntoView({behavior:'smooth',block:'center'});m.style.outline='3px solid #0b7285';setTimeout(()=>m.style.outline='',1200)}else toast('这条引用在原文中定位不到，引用校验未通过，请核对原卷')}
+function renderQueue(){const q=$('queue');
+ if(!queue.length){q.innerHTML=(!demo&&!token)?'<div class="empty"><b>先登录</b>登录后才能看到待复核队列。<br><button class="btn" style="margin-top:12px" onclick="go(\'home\')">去登录</button></div>':'<div class="empty"><b>待复核已清空</b>低置信与证据缺口的作业会自动排到这里，不会悄悄定分。</div>';
+  $('rvWho').textContent='没有待复核的作业';$('rvWhy').textContent='可以去上传新作业，或到学情页导出成绩。';
+  $('rvPaper').textContent='（队列为空）';$('rvOrig').innerHTML='';$('rvEvidence').innerHTML='';$('rvScore').textContent='–';
+  $('rvBar').firstElementChild.style.width='0%';$('rvBar').setAttribute('aria-valuenow','0');$('rvConf').textContent='置信度：–';updateProgress();return}
+ const _curId=queue[cur]&&queue[cur].id;queue.sort((a,b)=>(a.ocr_conf??0)-(b.ocr_conf??0));const _ni=queue.findIndex(x=>x.id===_curId);cur=_ni>=0?_ni:Math.min(cur,queue.length-1);q.innerHTML=queue.map((x,i)=>`<button class="qitem ${i===cur?'on':''}" ${i===cur?'aria-current="true"':''} aria-label="${esc(x.student_name||('提交 #'+x.id))}，${esc(x.why||'待复核')}，建议分 ${x.score??'待判分'}" onclick="pick(${i})">
+  <span class="who">${esc(x.student_name||('提交 #'+x.id))}</span>
+  <span class="why">${esc(x.why||('识别置信度 '+x.ocr_conf+'，需老师确认'))}</span>
+  <span class="mut">${((x.ocr_conf??0)>=OCR_THRESHOLD&&(x.evidence||[]).length&&!(x.evidence||[]).some(e=>e.miss||!e.quote||!(x.text||x.ocr_text||'').includes(e.quote)))?'待确认':'待复核'} · 建议分 ${x.score??'待判分'} · 置信度 ${x.ocr_conf??'–'}</span></button>`).join('');
+ pick(cur,true)}
+let formOwnerId=null;function saveDraft(){if(suppressDraft)return;const x=queue[cur];if(x&&formOwnerId===x.id){drafts[x.id]={score:$('finalScore').value,reason:$('finalReason').value,comment:$('finalComment').value,points:(x.evidence||[]).map(e=>({got:e.got,edited:!!e.edited}))};persistDrafts()}}
+let draftTimer=null;function queueDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,300)}
+function pick(i,keep){if(!keep)saveDraft();cur=i;const x=queue[i];if(!x)return;formOwnerId=x.id;
+ document.querySelectorAll('.qitem').forEach((e,j)=>e.classList.toggle('on',j===i));
+ $('rvWho').textContent=(x.student_name||('提交 #'+x.id))+' · 待复核';
+ $('rvWhy').textContent=(x.why||'')+' 原文高亮与证据卡编号对应。';
+ $('rvPaper').innerHTML=paperHtml(x);loadOriginal(x);$('stickyScore').textContent=x.score??'–';$('stickyWho').textContent=x.student_name||'';updateProgress();
+ $('rvScore').textContent=x.score??'–';
+ $('rvBar').className='bar'+((x.ocr_conf??0)<OCR_THRESHOLD?' low':'');
+ $('rvBar').firstElementChild.style.width=(x.score??0)+'%';$('rvBar').setAttribute('aria-valuenow',x.score??0);
+ $('rvConf').textContent=x.ocr_conf==null?'识别置信度：待识别（未知按低置信处理，转复核）':'识别置信度：'+x.ocr_conf+(x.ocr_conf<OCR_THRESHOLD?'（低，所以转复核）':'');
+ if(x.originalScore==null)x.originalScore=x.score;
+ const dr=drafts[x.id]||{};if(dr.points&&x.evidence)dr.points.forEach((pt,i)=>{if(x.evidence[i]){x.evidence[i].got=pt.got;x.evidence[i].edited=pt.edited}});finalTouched=!!dr.score;syncFinal(dr.score??'');$('rvScoreLabel').textContent='系统建议分';$('finalReason').value=dr.reason||'';$('finalComment').value=dr.comment||'';
+ $('rvEvidence').innerHTML=(x.evidence||[]).map((e,i)=>evCard(e,i,!!(e.quote&&!(x.text||x.ocr_text||'').includes(e.quote)))).join('')||
+  '<div class="empty"><b>证据待生成</b>到「上传判分」对这份作业点「看证据」，逐点引用会出现在这里。</div>'}
+function evCard(e,i,fail,opt){opt=opt||{};const pre=opt.prefix||'evc-',loc=opt.locate!==false&&i!=null&&!fail,ed=opt.editable!==false&&i!=null;
+ return `<div class="ev ${fail?'fail':''}" id="${pre}${i??''}"><div class="hd"><b>${i!=null?(i+1)+'. ':''}${esc(e.title)}</b>
+ <span class="tag ${e.miss||fail?'review':''}" id="${pre}tag-${i??''}">${e.got} / ${e.points} 分</span>${e.edited?'<span class="edited">已改</span>':''}</div>
+ ${loc?`<button class="btn ghost" style="justify-self:start;padding:10px 14px;min-height:44px" onclick="locateEv(${i})">定位到原文 ${i+1}</button>`:''}
+ ${e.quote?`<blockquote>“${esc(e.quote)}”</blockquote>`:''}
+ ${fail?'<blockquote class="miss">引用校验未通过：这句话在原文中定位不到，请核对原卷</blockquote>':''}
+ ${e.miss?`<blockquote class="miss">${esc(e.miss)}</blockquote>`:''}
+ ${ed?`<label class="f">该点得分（满分 ${e.points}）<input class="point-input" data-i="${i}" type="number" min="0" max="${e.points}" step="0.5" value="${e.got}" oninput="editPoint(${i},this.value)" onkeydown="event.stopPropagation()" onclick="event.stopPropagation()"></label>`:''}</div>`}
+function updateProgress(){const total=queue.length+doneCount,avg=doneScores.length?(doneScores.reduce((a,b)=>a+b,0)/doneScores.length).toFixed(1):'–';
+ $('rvProgress').textContent=queue.length?('待复核 '+queue.length+' 份 · 本次已终审 '+doneCount+' / 本批 '+total+' 份 · 本次均分 '+avg+' · 第 '+(cur+1)+' 份'):('待复核已清空 · 本次已终审 '+doneCount+' / 本批 '+total+' 份 · 本次均分 '+avg)}
+function editPoint(i,v){queueDraft();const x=queue[cur];if(!x||!x.evidence||!x.evidence[i])return;
+ const ev=x.evidence[i];if(ev.origGot==null)ev.origGot=ev.got;ev.got=Math.max(0,Math.min(ev.points,+v||0));ev.edited=ev.got!==ev.origGot;
+ x.score=x.evidence.reduce((a,e)=>a+(+e.got||0),0);
+ $('rvScore').textContent=x.score;$('stickyScore').textContent=x.score;
+ $('rvBar').firstElementChild.style.width=x.score+'%';$('rvBar').setAttribute('aria-valuenow',x.score);
+ const tag=$('evc-tag-'+i);if(tag)tag.textContent=x.evidence[i].got+' / '+x.evidence[i].points+' 分'+(x.evidence[i].edited?' · 已改':'');
+ const inp=document.querySelectorAll('.point-input')[i];if(inp&&document.activeElement!==inp)inp.value=x.evidence[i].got;
+ if(!finalTouched)syncFinal(x.score);
+ $('rvScoreLabel').textContent='建议分（老师调整后合计，原建议分 '+(x.originalScore??x.score)+'）'}
+let lastDone=null;
+async function undoDone(){if(!lastDone)return;const d=lastDone;lastDone=null;$('undoBtn').style.display='none';$('toast').classList.remove('on');
+ if(!demo){try{await req('/api/grades/undo','POST',{submission_id:d.item.id,reason:'教师撤销终审，重新复核'})}
+  catch(e){fail(e);lastDone=d;return}doneCount=Math.max(0,doneCount-1);doneScores.pop();toast('已撤销，回到待复核');refresh();return}
+ queue.splice(Math.min(d.at,queue.length),0,d.item);
+ doneCount=Math.max(0,doneCount-1);doneScores.pop();cur=Math.min(d.at,queue.length-1);
+ renderQueue();suppressDraft=false;$('nReview').textContent=queue.length;$('bdgReview').textContent=queue.length+pendingCount;$('bdgReview').style.display=(queue.length+pendingCount)?'grid':'none';$('stReview').textContent=queue.length;
+ toast('已撤销上一份终审')}
+async function finalizeCurrent(){await busy($('finalBtn'),'提交中…',finalizeInner)}
+async function finalizeInner(){const x=queue[cur];if(!x){toast('队列已清空');return}
+ const score=parseFloat($('finalScore').value),reason=$('finalReason').value.trim();
+ if(isNaN(score)||score<0||score>100){fail(new Error('终审分请填 0 到 100 之间的数字'));$('finalScore').focus();return}
+ const edited=(x.evidence||[]).some(e=>e.edited);
+ if(((x.originalScore!=null&&score!==x.originalScore)||edited)&&!reason){fail(new Error('改分或逐点调整必须写理由，理由会记入审计留痕'));$('finalReason').focus();return}
+ const evidence=(x.evidence||[]).map(e=>({title:e.title,points:e.points,got:e.got,quote:e.quote||'',miss:e.miss||'',edited:!!e.edited}));
+ if(demo){doneCount++;doneScores.push(score);lastDone={item:x,at:cur};queue.splice(cur,1);suppressDraft=true;syncFinal('');$('finalReason').value='';$('finalComment').value='';
+  renderQueue();$('nReview').textContent=queue.length;$('bdgReview').textContent=queue.length+pendingCount;$('bdgReview').style.display=(queue.length+pendingCount)?'grid':'none';$('stReview').textContent=queue.length;
+  delete drafts[x.id];persistDrafts();$('undoBtn').style.display='block';toast('演示：已终审 '+score+' 分',true);suppressDraft=false;return}
+ try{await req('/api/grades','POST',{submission_id:x.id,score,confidence:x.ocr_conf,finalize:true,evidence,reason:reason,comment:$('finalComment').value||'教师终审'});
+  doneCount++;doneScores.push(score);lastDone={item:x,at:cur};suppressDraft=true;syncFinal('');$('finalReason').value='';$('finalComment').value='';
+  delete drafts[x.id];persistDrafts();$('undoBtn').style.display='block';toast('已终审 '+score+' 分',true);await refresh();suppressDraft=false}catch(e){suppressDraft=false;fail(e)}}
+
+async function addClass(btn){await busy(btn,'建班级中…',async()=>{if(demo)return toast('演示模式不保存。登录真实账号后再操作');
+ try{const j=await req('/api/classes','POST',{name:$('clsName').value,course:$('clsCourse').value});toast('班级已建，接下来导入学生');await refresh();$('classSel').value=j.id;loadStudents()}catch(e){fail(e)}})}
+async function importStudents(btn){await busy(btn,'导入中…',async()=>{if(demo)return toast('演示模式不保存。登录真实账号后再操作');
+ try{const rows=$('students').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const[a,b]=s.split(/[,，\t]/);return{student_no:(a||'').trim(),name:(b||'').trim()}});
+  if(!rows.length)throw new Error('先粘贴学生名单，每行「学号,姓名」');
+  const j=await req('/api/students','POST',{class_id:+$('classSel').value,students:rows});
+  $('stuMsg').textContent='已导入 '+j.ids.length+' 人';toast('已导入 '+j.ids.length+' 名学生');loadStudents()}catch(e){fail(e)}})}
+async function loadStudents(){if(demo){$('stuSel').innerHTML='<option>学生 A（合成）</option>';
+  $('stuList').innerHTML='<p class="mut">演示班级：计科 202401（合成）</p>';return}
+ if(!$('classSel').value)return;try{const j=await req('/api/students?class_id='+$('classSel').value);
+  $('stuSel').innerHTML=j.items.map(s=>`<option value="${s.id}">${esc(s.student_no)} ${esc(s.name)}</option>`).join('')||'<option value="">先导入学生</option>';
+  $('stuList').innerHTML=j.items.length?'<table><tr><th>学号</th><th>姓名</th></tr>'+j.items.map(s=>`<tr><td>${esc(s.student_no)}</td><td>${esc(s.name)}</td></tr>`).join('')+'</table>'
+   :'<div class="empty"><b>这个班还没有学生</b>在上面粘贴名单导入，一行一个。</div>'}catch(e){fail(e)}}
+function rubRow(it){it=it||{title:'',points:'',keywords:[]};const d=document.createElement('div');d.className='rubrow';
+ d.innerHTML=`<label class="f">评分点<input class="rt" value="${esc(it.title)}" placeholder="如 原理"></label>
+ <label class="f">分值<input class="rp" type="number" min="0" max="100" step="0.5" value="${it.points}" oninput="rubTotal()"></label>
+ <label class="f kw">关键词（逗号分隔）<input class="rk" value="${esc((it.keywords||[]).join(','))}" placeholder="运算器,微程序"></label>
+ <button class="btn ghost" aria-label="删除评分点" onclick="this.parentElement.remove();rubTotal()">删</button>`;return d}
+function initRubric(){if($('rubRows').children.length)return;const items=[{title:'原理',points:40,keywords:['运算器','微程序']},{title:'过程',points:30,keywords:['数据通路','控制信号']},{title:'结论',points:30,keywords:['结论','误差']}];items.forEach(it=>$('rubRows').appendChild(rubRow(it)));rubTotal()}
+function importRubricText(){if($('rubRows').children.length&&!confirm('导入会覆盖上方表单，继续？'))return;const items=$('rubItems').value.split(/\n/).filter(Boolean).map(x=>{const[t,pts,k]=x.split('|');
+ return{title:(t||'').trim(),points:+pts||'',keywords:(k||'').split(/[,，]/).map(y=>y.trim()).filter(Boolean)}});
+ $('rubRows').innerHTML='';items.forEach(it=>$('rubRows').appendChild(rubRow(it)));rubTotal()}
+function loadRubric(silent){const r=rubricsCache.find(x=>String(x.id)===$('rubSel').value);if(!r)return;
+ let items=r.items;try{if(typeof items==='string')items=JSON.parse(items)}catch{items=[]}
+ if(!items||!items.length){toast('这份标准没有评分点明细');return}
+ $('rubTitle').value=r.title;$('rubRows').innerHTML='';
+ items.forEach(it=>$('rubRows').appendChild(rubRow({title:it.title||it.point,points:it.points??it.score,keywords:it.keywords||[]})));rubTotal();
+ if(!silent)toast('已载入标准，改完保存为新版本')}
+function addRubRow(){$('rubRows').appendChild(rubRow());rubTotal()}
+function collectRubric(){return[...document.querySelectorAll('#rubRows .rubrow')].map(r=>({title:r.querySelector('.rt').value.trim(),
+ points:+r.querySelector('.rp').value||0,keywords:r.querySelector('.rk').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean)}))}
+function rubTotal(){const items=collectRubric(),total=items.reduce((a,x)=>a+x.points,0);
+ $('rubTotal').textContent='合计 '+total+' / 100 分';
+ const ok=Math.abs(total-100)<=0.01&&items.length&&items.every(x=>x.title&&x.points>0&&x.keywords.length);
+ $('rubHint').textContent=ok?'可以保存':(Math.abs(total-100)>0.01?((total<100?'还差 '+(100-total):'超出 '+(total-100))+' 分，合计须为 100'):'每点都要填标题、分值和关键词');
+ $('rubSave').disabled=!ok;return ok}
+async function addRubric(){if(demo)return toast('演示模式不保存。登录真实账号后再操作');
+ if(!rubTotal())return fail(new Error('评分标准合计须为 100 分，每点填标题和分值'));
+ await busy($('rubSave'),'保存中…',async()=>{try{
+  const j=await req('/api/rubrics','POST',{title:$('rubTitle').value||'评分标准',items:collectRubric()});toast('评分标准已保存，接下来建批次');await refresh();$('rubSel').value=j.id}catch(e){fail(e)}})}
+async function addBatch(btn){await busy(btn,'建批次中…',async()=>{if(demo)return toast('演示模式不保存。登录真实账号后再操作');
+ try{const j=await req('/api/batches','POST',{class_id:+$('classSel').value,rubric_id:+$('rubSel').value||null,title:$('batchTitle').value});
+  toast('批次已建，接下来去上传作业');await refresh();$('batchSel').value=j.id;loadSubs()}catch(e){fail(e)}})}
+function filePreview(){const f=$('file').files[0];$('fileInfo').textContent=f?(f.name+' · '+(f.size/1024).toFixed(0)+' KB'):'';
+ $('ocrConf').value='';$('ocrConf').placeholder='待识别'}
+function initDrop(){const d=$('drop');if(!d||d.dataset.on)return;d.dataset.on=1;
+ d.onclick=()=>$('file').click();d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+ ['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over')}));
+ ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over')}));
+ d.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(!f)return;
+  const dt=new DataTransfer();dt.items.add(f);$('file').files=dt.files;filePreview()})}
+function fileB64(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(f)})}
+async function ocrImage(btn){await busy(btn,'识别中…',async()=>{if(demo)return toast('演示模式不识别。登录真实账号后再操作');
+ const f=$('file').files[0];if(!f)return fail(new Error('先选一张作业图片（png/jpg/webp）'));
+ try{const j=await req('/api/ocr','POST',{image_base64:await fileB64(f)});
+  $('ocrText').value=j.text||'';$('ocrConf').value=j.conf==null?'':j.conf;
+  $('ocrLines').innerHTML=(j.lines||[]).map(l=>{const c=l.conf<=1?Math.round(l.conf*100):l.conf;const low=l.low||c<OCR_THRESHOLD;
+   return '<div style="padding:8px 10px;border-radius:8px;'+(low?'background:#fff3bf;border:1px solid #e6c200':'background:#f4f7fa')+'">'+esc(l.text)+' <span class="mut">置信 '+c+(low?' · 低置信，对原卷核对':'')+'</span></div>'}).join('');
+  toast(j.text?('已识别，置信度 '+(j.conf??'未知')+(j.conf!=null&&j.conf<OCR_THRESHOLD?'，低置信将转复核':'')):'没识别出文字，请换清晰图片或粘贴文本')}catch(e){fail(e)}})}
+async function objectiveGrade(btn){await busy(btn,'判分中…',async()=>{if(demo)return toast('演示模式不判分。登录真实账号后再操作');
+ const exp=$('objExpected').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+ if(!exp.length)return fail(new Error('先填标准答案，逗号分隔'));
+ if(!$('ocrText').value.trim())return fail(new Error('先OCR识别或粘贴学生答案文本'));
+ const ptsRaw=$('objPoints').value.trim();const pts=ptsRaw?ptsRaw.split(/[,，]/).map(v=>+v.trim()):null;
+ if(pts&&(pts.length!==exp.length||pts.some(v=>!(v>0))))return fail(new Error('每空分个数须与空数一致且为正数'));
+ try{const j=await req('/api/objective/grade','POST',{answers:$('ocrText').value,expected:exp,
+   ...(pts?{points:pts}:{points_each:+(100/exp.length).toFixed(2)}),
+   ...($('objSubId').value?{submission_id:+$('objSubId').value}:{})});
+  $('evidence').innerHTML=`<div class="card"><h3>逐空判分 ${j.score}/${j.total}</h3>`+j.rows.map(r=>`<p class="mut">第${r.index}空（${r.points}分）学生「${esc(r.answer)}」标准「${esc(r.expected)}」${r.ok?'✓ 得'+r.score:'✗ 得0'}</p>`).join('')+'<p class="mut">建议分待教师终审。'+(j.persisted?'已落库为建议分并记审计，去待复核终审。':'未落库（填提交ID可落库）。')+'</p></div>';
+  if(j.persisted){await loadSubs();await refresh()}}catch(e){fail(e)}})}
+async function uploadSub(btn){await busy(btn,'上传中…',async()=>{
+ if(!demo){if(!$('batchSel').value)return fail(new Error('先建批次，再上传作业'));
+  if(!$('stuSel').value)return fail(new Error('先选学生；没有学生先去班级页导入'));
+  if(!$('ocrText').value.trim()&&!$('file').files[0])return fail(new Error('选作业文件，或粘贴识别文本，二选一'))}
+ if(demo)return toast('演示模式不保存。登录真实账号后再操作');
+ try{let fid=null;const f=$('file').files[0];
+  if(f){const j=await req('/api/files','POST',{filename:f.name,content_b64:await fileB64(f)});fid=j.id}
+  await req('/api/submissions','POST',{batch_id:+$('batchSel').value,student_id:+$('stuSel').value||null,file_id:fid,ocr_text:$('ocrText').value,ocr_conf:$('ocrConf').value===''?null:+$('ocrConf').value});
+  toast('提交已建，点「生成建议分并看证据」核对');await loadSubs();await refresh()}catch(e){fail(e)}})}
+function renderSubs(){$('subs').innerHTML=subsCache.length?subsCache.map(s=>`<li class="item">
+ <b>${esc(s.student_name||('提交 #'+s.id))}</b><span class="mut">提交ID ${s.id}</span><span class="mut">${s.score!=null?'建议分 '+s.score+' · ':''}识别置信度 ${s.ocr_conf??'待识别'}</span>
+ <span class="tag ${s.status==='final'?'':s.status==='pending'?'grey':'review'}">${{final:'已终审',review:'待复核',graded:'建议分待确认',pending:'待判分'}[s.status]||esc(s.status)}</span>
+ <span style="flex:1"></span><button class="btn ghost" onclick="autoGrade(${s.id},this)">${s.status==='final'?'看终审证据':s.status==='pending'?'生成建议分并看证据':'重新判分并看证据'}</button>
+ ${s.status!=='final'?`<button class="btn" onclick="go('review')">去确认终审</button>`:''}</li>`).join('')
+ :'<li class="empty"><b>本批次还没有提交</b>在上面选学生、传文件，建第一份提交。</li>'}
+async function loadSubs(){if(demo){renderSubs();return}
+ if(!$('batchSel').value)return;try{const j=await req('/api/submissions?batch_id='+$('batchSel').value);
+  subsCache=j.items;renderSubs()}catch(e){fail(e)}}
+async function autoGrade(id,btn){await busy(btn,'判分中…',async()=>{const _s=subsCache.find(x=>x.id===id);if(_s&&_s.status==='final'&&!demo){toast('已终审，如需更正先在待复核撤销终审');return}if(demo){const x=DEMO.queue.find(q=>q.id===id)||DEMO.extra[id];if(!x){$('evidence').innerHTML='<div class="empty"><b>演示数据里没有这份的证据</b>不会拿别人的证据顶替。</div>';return}
+  $('evidence').innerHTML=`<div class="card"><h3>${esc(x.student_name)} · 建议分 ${x.score} · 识别置信度 ${x.ocr_conf}</h3>
+   <p class="mut">${esc(x.why)}。最终分数以教师终审为准。</p></div>`+x.evidence.map((e,i)=>evCard(e,i,!!(e.quote&&!x.text.includes(e.quote)),{prefix:'up-',locate:false,editable:false})).join('');return}
+ try{const j=await req('/api/grades/auto','POST',{submission_id:id});
+  const ev=Array.isArray(j.evidence)?j.evidence:(j.evidence&&j.evidence.items)||[];
+  $('evidence').innerHTML=`<div class="card"><h3>建议分 ${j.score} · 置信度 ${j.confidence}</h3>
+   <p class="mut">${esc(j.comment||'')} 最终分数以教师终审为准。</p></div>`+
+   (ev.length?ev.map((e,i)=>evCard({title:e.title||e.name||'评分点',points:e.points??e.max??'',got:e.got??e.score??'',quote:e.quote||'',miss:e.miss||e.gap||''},i,false,{prefix:'up-',locate:false,editable:false})).join('')
+    :`<div class="ev"><blockquote>${esc(JSON.stringify(j.evidence))}</blockquote></div>`);
+  await loadSubs();await refresh()}catch(e){fail(e)}})}
+async function exportCsv(btn){await busy(btn,'导出中…',async()=>{if(demo)return toast('演示模式没有真实成绩。登录后可导出本批次终审成绩');
+ const r=await fetch(API+'/api/export/grades.csv?batch_id='+$('batchSel').value,{headers:{Authorization:'Bearer '+token}});
+ if(r.status===401){clearSession();fail(new Error('登录已过期，请重新登录'));return}
+ if(!r.ok){fail(new Error('导出失败：先确认已登录并选了批次'));return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='明衡成绩.csv';a.click();toast('成绩 CSV 已导出：仅终审分，未终审标「待复核」')})}
+async function verifyAudit(btn){await busy(btn,'校验中…',async()=>{if(demo){$('auditMsg').textContent='演示数据：审计链完整，共 3 条（合成）';return}
+ try{const j=await req('/api/audit/verify');
+  $('auditMsg').textContent=j.ok?('审计链完整，共 '+j.count+' 条，未发现断链'):('断链于第 '+j.bad_seq+' 条：'+j.reason)}catch(e){fail(e)}})}
+async function refresh(){if(demo)return;
+ if(!token){setSync('','未登录 · 可先看合成演示');$('logoutBtn').style.display='none';toggleAuth();return}
+ try{const[c,b,ru,r,s,a]=await Promise.all([req('/api/classes'),req('/api/batches'),req('/api/rubrics'),req('/api/review-queue'),req('/api/stats'),req('/api/audit')]);
+  setSync('ok','已连接后端');$('logoutBtn').style.display='';$('logoutBtn').textContent='退出登录';$('bindBtn').style.display='';collapseAuth('已登录 · 三端同步');
+  render({classes:c.items,batches:b.items,rubrics:ru.items,review:r.items,avg:s.avg_score,finalCount:s.final_count,pending:Math.max(0,(s.pending_count||0)-r.items.length),audit:a.items});initRubric();initDrop();
+  if(rubricsCache.length&&!window._rubDirty)loadRubric(true);await loadStudents();await loadSubs()}catch(e){setSync('','后端未连接');
+  if(e.status===401||/未登录|过期/.test(e.message)){token='';localStorage.removeItem('token');toggleAuth();toast('登录已过期，请重新登录')}else toast('后端未连接：'+e.message+'。可以先点「先看合成演示」走流程')}}
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ const t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT');
+ if(e.key==='?'&&!typing){showKeys();return}
+ if(typing){if(e.key==='Enter'&&t.id==='finalScore'){e.preventDefault();finalizeCurrent()}
+  else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&['finalReason','finalComment'].includes(t.id)){e.preventDefault();finalizeCurrent()}return}
+ if(!$('v-review').classList.contains('on'))return;
+ if(e.key==='j'||e.key==='J'){if(cur<queue.length-1){pick(cur+1);document.querySelectorAll('.qitem')[cur]?.focus()}}
+ else if(e.key==='k'||e.key==='K'){if(cur>0){pick(cur-1);document.querySelectorAll('.qitem')[cur]?.focus()}}
+ else if(e.key==='g'||e.key==='G'){$('finalScore').focus();$('finalScore').select()}
+ else if(['1','2','3','4','5','6','7','8','9'].includes(e.key)){const inp=document.querySelectorAll('.point-input')[+e.key-1];if(inp){inp.focus();inp.select()}}});
+initRubric();initDrop();loadDrafts();const _ab=$('apiBase');if(_ab)_ab.value=localStorage.getItem('mingheng-api')||'';const _q=new URLSearchParams(location.search);
+if(_q.get('demo')==='1'||_q.get('autotest')==='1')demoMode();else refresh();
+if(location.hash&&TITLES[location.hash.slice(1)])go(location.hash.slice(1));
+if(_q.get('autotest')==='1'){(async()=>{try{go('review');syncFinal(80);$('finalReason').value='autotest改分理由';
+ await finalizeCurrent();const ok1=$('undoBtn').style.display==='block'&&queue.length===3;
+ const okDraft=!suppressDraft;await undoDone();const ok2=queue.length===4&&okDraft;
+ document.body.dataset.autotest=(ok1&&ok2)?'PASS':'FAIL '+ok1+'/'+ok2+' q='+queue.length;
+ }catch(e){document.body.dataset.autotest='FAIL '+e.message}})()}
+</script></body></html>
